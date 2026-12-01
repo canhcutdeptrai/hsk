@@ -92,11 +92,12 @@
 
   var PREFS = store('hsk1-prefs', { py: true, vi: true });
 
-  /* ── Phát âm (Web Speech API, ưu tiên giọng Quan thoại zh-CN) ── */
+  /* ── Phát âm (Azure Speech qua CDN, Web Speech API làm dự phòng) ── */
   var TTS_VOICE_KEY = 'hsk1-tts-voice';
   var hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   var zhVoice = null, voicesLoaded = false, speechRun = 0, speechButton = null;
-  var speechStartTimer = 0, speechFailTimer = 0, speechProblem = '';
+  var speechStartTimer = 0, speechFailTimer = 0, speechProblem = '', onlineAudio = null;
+  var onlineTTSDisabled = false;
 
   function chineseVoices() {
     if (!hasTTS) return [];
@@ -120,12 +121,14 @@
     return options;
   }
   function speechWarningText() {
-    if (!hasTTS) return 'Trình duyệt này không hỗ trợ đọc văn bản. Hãy mở trang bằng Chrome, Edge hoặc Safari.';
     if (speechProblem) return speechProblem;
+    if (onlineTTSDisabled && !hasTTS) return 'Dịch vụ đọc online chưa khả dụng và trình duyệt này không hỗ trợ giọng đọc dự phòng.';
     if (voicesLoaded && !zhVoice) return 'Chưa tìm thấy giọng tiếng Trung đã cài. Trình duyệt vẫn sẽ thử giọng zh-CN mặc định; nếu chưa nghe được, hãy cài giọng Quan thoại trong cài đặt ngôn ngữ hoặc trợ năng của máy.';
     return '';
   }
-  function ttsNeedsHelp() { return !hasTTS || !!speechProblem || (voicesLoaded && !zhVoice); }
+  function ttsNeedsHelp() {
+    return !!speechProblem || (onlineTTSDisabled && (!hasTTS || (voicesLoaded && !zhVoice)));
+  }
   function updateSpeechUI() {
     var help = ttsNeedsHelp();
     document.querySelectorAll('[data-tts-warning]').forEach(function (el) {
@@ -153,12 +156,19 @@
   function finishSpeech(run) {
     if (run !== speechRun) return;
     clearSpeechTimers();
+    onlineAudio = null;
     if (speechButton) speechButton.classList.remove('speaking');
     speechButton = null;
   }
   function stopSpeech() {
     speechRun++;
     clearSpeechTimers();
+    if (onlineAudio) {
+      onlineAudio.pause();
+      onlineAudio.removeAttribute('src');
+      onlineAudio.load();
+      onlineAudio = null;
+    }
     if (hasTTS) window.speechSynthesis.cancel();
     document.querySelectorAll('.speaking').forEach(function (el) { el.classList.remove('speaking'); });
     speechButton = null;
@@ -175,19 +185,14 @@
     if (current) parts.push(current);
     return parts;
   }
-  function say(text, rate, button) {
-    if (!text) return;
-    if (!hasTTS) { showSpeechWarning(); return; }
-    var parts = speechParts(text), index = 0;
-    var run = ++speechRun;
-    clearSpeechTimers();
-    window.speechSynthesis.cancel();
-    document.querySelectorAll('.speaking').forEach(function (el) { el.classList.remove('speaking'); });
-    speechButton = button || null;
-    if (speechButton) speechButton.classList.add('speaking');
-    speechProblem = '';
-    updateSpeechUI();
-
+  function speakWithBrowser(parts, rate, run) {
+    if (!hasTTS) {
+      speechProblem = 'Dịch vụ đọc online chưa khả dụng và trình duyệt này không hỗ trợ giọng đọc dự phòng.';
+      finishSpeech(run);
+      showSpeechWarning(speechProblem);
+      return;
+    }
+    var index = 0;
     function next() {
       if (run !== speechRun) return;
       if (index >= parts.length) { finishSpeech(run); return; }
@@ -230,6 +235,49 @@
     /* Safari/iOS có thể im lặng nếu speak() chạy cùng nhịp với cancel(). */
     window.setTimeout(next, 80);
   }
+  function speakOnline(text, rate, run) {
+    var failed = false;
+    var src = '/api/tts?text=' + encodeURIComponent(text) + '&rate=' + encodeURIComponent(rate || 0.8);
+    onlineAudio = new Audio(src);
+    onlineAudio.preload = 'auto';
+    onlineAudio.onplaying = function () {
+      if (run === speechRun) clearSpeechTimers();
+    };
+    onlineAudio.onended = function () { finishSpeech(run); };
+    function fallback() {
+      if (failed || run !== speechRun) return;
+      failed = true;
+      clearSpeechTimers();
+      if (onlineAudio) {
+        onlineAudio.pause();
+        onlineAudio.removeAttribute('src');
+        onlineAudio = null;
+      }
+      onlineTTSDisabled = true;
+      speakWithBrowser(speechParts(text), rate, run);
+    }
+    onlineAudio.onerror = fallback;
+    speechFailTimer = window.setTimeout(fallback, 16000);
+    var started = onlineAudio.play();
+    if (started && started.catch) started.catch(fallback);
+  }
+  function say(text, rate, button) {
+    if (!text) return;
+    var run = ++speechRun;
+    clearSpeechTimers();
+    if (onlineAudio) {
+      onlineAudio.pause();
+      onlineAudio = null;
+    }
+    if (hasTTS) window.speechSynthesis.cancel();
+    document.querySelectorAll('.speaking').forEach(function (el) { el.classList.remove('speaking'); });
+    speechButton = button || null;
+    if (speechButton) speechButton.classList.add('speaking');
+    speechProblem = '';
+    updateSpeechUI();
+    if (!onlineTTSDisabled && location.protocol !== 'file:') speakOnline(text, rate, run);
+    else speakWithBrowser(speechParts(text), rate, run);
+  }
   function showSpeechWarning(detail) {
     if (detail) speechProblem = detail;
     var area = app.querySelector('#word-dialog[open] #word-dialog-content') || app;
@@ -251,7 +299,7 @@
       (hasTTS ? '<details class="fold voice-settings"><summary>Cài đặt giọng đọc</summary><div class="voice-tools">' +
         '<label>Giọng Quan thoại<select data-tts-voice>' + voiceOptions() + '</select></label>' +
         '<button type="button" class="btn light sm" data-test-voice>' + ICON.say + 'Nghe thử</button></div>' +
-        '<p class="small muted">Ứng dụng đọc trực tiếp chữ Hán bằng giọng zh-CN. Chọn giọng “trên máy” để nghe ổn định khi ngoại tuyến.</p></details>' : '');
+        '<p class="small muted">Ứng dụng ưu tiên giọng Quan thoại online có cache. Giọng zh-CN trên thiết bị được dùng khi mất mạng hoặc dịch vụ online chưa được cấu hình.</p></details>' : '');
   }
   if (hasTTS) {
     pickVoice();

@@ -11,6 +11,18 @@ python3 -m http.server 4173 -d web
 
 Mở `http://localhost:4173`. Vercel chạy cùng lệnh build và phục vụ thư mục `web/`.
 
+## Giọng đọc online
+
+Nút nghe ưu tiên Azure Speech qua `/api/tts`; audio MP3 được Vercel CDN cache theo nội dung và không được lưu trong Git. Cấu hình các biến môi trường sau trên Vercel:
+
+```text
+AZURE_SPEECH_KEY=<subscription key>
+AZURE_SPEECH_REGION=<region, ví dụ southeastasia>
+AZURE_SPEECH_VOICE=zh-CN-XiaoxiaoNeural  # không bắt buộc
+```
+
+Khi chạy bằng máy chủ tĩnh hoặc Azure chưa được cấu hình, ứng dụng tự chuyển sang giọng `zh-CN` của Web Speech API trên thiết bị.
+
 ## Cấu trúc
 
 ```text
@@ -42,4 +54,4 @@ Dùng `node scripts/build-data.mjs --check` để kiểm tra tệp Markdown và 
 | `#/kien-thuc[/<chủ đề>]` | `thanh-mau` · `van-mau` · `thanh-dieu` · `meo-hoc` |
 | `#/lo-trinh` | Lộ trình và tiến độ |
 
-Tiến độ học lưu trong trình duyệt. Bài học có thể mở ngoại tuyến sau lần tải đầu tiên. Nút nghe dùng giọng Quan thoại của thiết bị qua Web Speech API; mở **Cài đặt giọng đọc** trong bài để chọn giọng `zh-CN` và nghe thử. Ưu tiên giọng ghi “trên máy” để phát ổn định khi ngoại tuyến.
+Tiến độ học lưu trong trình duyệt. Bài học có thể mở ngoại tuyến sau lần tải đầu tiên. Nút nghe ưu tiên giọng Quan thoại online được cache tại CDN, sau đó tự chuyển sang Web Speech API; mở **Cài đặt giọng đọc** trong bài để chọn giọng `zh-CN` dự phòng.

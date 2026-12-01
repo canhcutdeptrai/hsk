@@ -1,5 +1,5 @@
 /* Học offline: ưu tiên mạng (luôn lấy bản mới sau mỗi lần deploy), mất mạng thì dùng bản đã lưu. */
-const CACHE = 'hsk1-v3';
+const CACHE = 'hsk1-v4';
 const SHELL = ['./', 'css/app.css', 'js/app.js', 'data/hsk1.js', 'icon.svg', 'icon-maskable.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -12,7 +12,8 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname === '/api/tts') return;
   e.respondWith(
     fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
