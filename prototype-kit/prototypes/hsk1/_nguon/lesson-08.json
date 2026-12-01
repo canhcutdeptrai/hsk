@@ -1,0 +1,172 @@
+{
+  "lesson": 8,
+  "title_zh": "我爸爸也在医院工作",
+  "title_pinyin": "Wǒ bàba yě zài yīyuàn gōngzuò",
+  "title_vi": "Bố em cũng làm việc ở bệnh viện",
+  "book_pages": "054-060",
+  "image_files": ["s055a", "s055b", "s057a", "s057b", "s059a", "s059b", "s061a"],
+  "objectives_vi": [
+    "能听懂并描述处所、位置等信息。Có thể nghe hiểu và miêu tả được thông tin về vị trí, địa điểm...",
+    "掌握介词“在”表示方位的用法。Nắm vững cách dùng của giới từ “在” để chỉ phương hướng, vị trí.",
+    "掌握能愿动词“能”的用法。Nắm vững cách dùng của động từ năng nguyện “能”."
+  ],
+  "warmup": {
+    "instruction": "给下面的词语选择对应的图片。Lựa chọn hình ảnh tương ứng với các từ ngữ sau.",
+    "items": [
+      { "label": "A", "zh": "小猫", "pinyin": "xiǎo māo" },
+      { "label": "B", "zh": "学校", "pinyin": "xuéxiào" },
+      { "label": "C", "zh": "书店", "pinyin": "shūdiàn" },
+      { "label": "D", "zh": "医生", "pinyin": "yīshēng" },
+      { "label": "E", "zh": "桌子", "pinyin": "zhuōzi" },
+      { "label": "F", "zh": "房间", "pinyin": "fángjiān" }
+    ]
+  },
+  "texts": [
+    {
+      "id": 1,
+      "scene_zh": "在王一飞家，白家月和陈天中来做客。",
+      "scene_vi": "Bạch Gia Nguyệt và Trần Thiên Trung đến thăm nhà Vương Nhất Phi.",
+      "dialogue": [
+        { "speaker_zh": "白家月", "speaker_pinyin": "Bái Jiāyuè", "zh": "房间外有一只小猫。", "pinyin": "Fángjiān wài yǒu yì zhī xiǎo māo.", "vi": "Bên ngoài phòng có một con mèo nhỏ." },
+        { "speaker_zh": "陈天中", "speaker_pinyin": "Chén Tiānzhōng", "zh": "我没看见，它在哪儿呢？", "pinyin": "Wǒ méi kànjiàn, tā zài nǎr ne?", "vi": "Mình không nhìn thấy, nó ở đâu thế?" },
+        { "speaker_zh": "白家月", "speaker_pinyin": "Bái Jiāyuè", "zh": "它在桌子下呢。", "pinyin": "Tā zài zhuōzi xià ne.", "vi": "Nó ở dưới cái bàn kìa." },
+        { "speaker_zh": "陈天中", "speaker_pinyin": "Chén Tiānzhōng", "zh": "这只小猫真漂亮！", "pinyin": "Zhè zhī xiǎo māo zhēn piàoliang!", "vi": "Con mèo nhỏ này xinh thật!" }
+      ],
+      "vocab": [
+        { "no": 1, "hanzi": "房间", "pinyin": "fángjiān", "pos": "dt.", "vi": "căn phòng" },
+        { "no": 2, "hanzi": "外", "pinyin": "wài", "pos": "dt.", "vi": "ngoài, bên ngoài" },
+        { "no": 3, "hanzi": "只", "pinyin": "zhī", "pos": "lượng.", "vi": "con (chim, chó, hổ...)" },
+        { "no": 4, "hanzi": "小", "pinyin": "xiǎo", "pos": "tt.", "vi": "nhỏ, bé" },
+        { "no": 5, "hanzi": "猫", "pinyin": "māo", "pos": "dt.", "vi": "mèo" },
+        { "no": 6, "hanzi": "没", "pinyin": "méi", "pos": "phó.", "vi": "không, chưa" },
+        { "no": 7, "hanzi": "看见", "pinyin": "kànjiàn", "pos": "đgt.", "vi": "nhìn thấy, trông thấy" },
+        { "no": 8, "hanzi": "桌子", "pinyin": "zhuōzi", "pos": "dt.", "vi": "bàn, cái bàn" },
+        { "no": 9, "hanzi": "下", "pinyin": "xià", "pos": "dt.", "vi": "dưới, bên dưới" },
+        { "no": 10, "hanzi": "漂亮", "pinyin": "piàoliang", "pos": "tt.", "vi": "đẹp, xinh đẹp" }
+      ],
+      "proper_nouns": [],
+      "tips": [
+        "小语助力 (Tiểu Ngữ giúp sức): 量词可以和指示代词直接组合。Lượng từ có thể kết hợp trực tiếp với đại từ chỉ thị. (chỉ vào “这只”)"
+      ],
+      "activities": [
+        "朗读对话。Đọc to đoạn hội thoại. (audio 8-1)",
+        "分角色朗读对话。Phân vai đọc to đoạn hội thoại.",
+        "两人一组，选择一个物品，问答物品的方位。Hai người một nhóm, chọn một đồ vật, hỏi đáp vị trí của vật đó."
+      ]
+    },
+    {
+      "id": 2,
+      "scene_zh": "在教室里，下课后，白家月给李文打电话。",
+      "scene_vi": "Bạch Gia Nguyệt gọi điện thoại cho Lý Văn ở trong lớp sau khi tan học.",
+      "dialogue": [
+        { "speaker_zh": "白家月", "speaker_pinyin": "Bái Jiāyuè", "zh": "我们在哪儿见呢？", "pinyin": "Wǒmen zài nǎr jiàn ne?", "vi": "Chúng mình gặp nhau ở đâu nhỉ?" },
+        { "speaker_zh": "李文", "speaker_pinyin": "Lǐ Wén", "zh": "在学校书店前见吧。", "pinyin": "Zài xuéxiào shūdiàn qián jiàn ba.", "vi": "Ở trước cửa hiệu sách của trường nhé." },
+        { "speaker_zh": "白家月", "speaker_pinyin": "Bái Jiāyuè", "zh": "好的。下午两点你能到吗？", "pinyin": "Hǎo de. Xiàwǔ liǎng diǎn nǐ néng dào ma?", "vi": "Ừ. 2 giờ chiều bạn đến được không?" },
+        { "speaker_zh": "李文", "speaker_pinyin": "Lǐ Wén", "zh": "我能到。我在学校吃午饭。", "pinyin": "Wǒ néng dào. Wǒ zài xuéxiào chī wǔfàn.", "vi": "Mình đến được. Mình ăn trưa ở trường." }
+      ],
+      "vocab": [
+        { "no": 11, "hanzi": "在", "pinyin": "zài", "pos": "giới.", "vi": "ở, tại" },
+        { "no": 12, "hanzi": "学校", "pinyin": "xuéxiào", "pos": "dt.", "vi": "trường học" },
+        { "no": 13, "hanzi": "书店", "pinyin": "shūdiàn", "pos": "dt.", "vi": "hiệu sách, nhà sách" },
+        { "no": 14, "hanzi": "前", "pinyin": "qián", "pos": "dt.", "vi": "phía trước" },
+        { "no": 15, "hanzi": "能", "pinyin": "néng", "pos": "đtnn.", "vi": "có thể" },
+        { "no": 16, "hanzi": "到", "pinyin": "dào", "pos": "đgt.", "vi": "đến" },
+        { "no": 17, "hanzi": "午饭", "pinyin": "wǔfàn", "pos": "dt.", "vi": "bữa trưa" }
+      ],
+      "proper_nouns": [],
+      "tips": [],
+      "activities": [
+        "听两遍对话，选择正确答案。Nghe hội thoại hai lượt và chọn đáp án đúng. (audio 8-3) (1) 白家月和李文在（ ）见。A 家里 jiā li  B 书店里 shūdiàn li  C 书店前 shūdiàn qián  (2) 李文下午（ ）能到。A 两点 liǎng diǎn  B 两点半 liǎng diǎn bàn  C 三点后 sān diǎn hòu",
+        "分角色朗读对话。Phân vai đọc to đoạn hội thoại.",
+        "两人一组，根据实际情况对话。Hai người một nhóm, tiến hành hội thoại theo tình huống thực tế."
+      ]
+    },
+    {
+      "id": 3,
+      "scene_zh": "在医院里，刘明和同事胡医生在聊天儿。",
+      "scene_vi": "Lưu Minh đang trò chuyện với đồng nghiệp của anh là bác sĩ Hồ ở trong bệnh viện.",
+      "dialogue": [
+        { "speaker_zh": "刘明", "speaker_pinyin": "Liú Míng", "zh": "小胡，还没吃饭呢？", "pinyin": "Xiǎo Hú, hái méi chī fàn ne?", "vi": "Tiểu Hồ, em vẫn chưa ăn cơm à?" },
+        { "speaker_zh": "胡医生", "speaker_pinyin": "Hú yīshēng", "zh": "没吃呢。", "pinyin": "Méi chī ne.", "vi": "Em chưa ăn ạ." },
+        { "speaker_zh": "刘明", "speaker_pinyin": "Liú Míng", "zh": "大医院病人多，医生非常忙。", "pinyin": "Dà yīyuàn bìngrén duō, yīshēng fēicháng máng.", "vi": "Ở bệnh viện lớn, bệnh nhân rất đông, bác sĩ cực kỳ bận." },
+        { "speaker_zh": "胡医生", "speaker_pinyin": "Hú yīshēng", "zh": "是的。我爸爸也在医院工作，他也非常忙。", "pinyin": "Shì de. Wǒ bàba yě zài yīyuàn gōngzuò, tā yě fēicháng máng.", "vi": "Vâng. Bố em cũng làm việc ở bệnh viện, ông ấy cũng bận lắm." },
+        { "speaker_zh": "刘明", "speaker_pinyin": "Liú Míng", "zh": "你家有两个医生？", "pinyin": "Nǐ jiā yǒu liǎng gè yīshēng?", "vi": "Nhà em có hai bác sĩ cơ à?" },
+        { "speaker_zh": "胡医生", "speaker_pinyin": "Hú yīshēng", "zh": "对。", "pinyin": "Duì.", "vi": "Vâng." }
+      ],
+      "vocab": [
+        { "no": 18, "hanzi": "饭", "pinyin": "fàn", "pos": "dt.", "vi": "cơm" },
+        { "no": 19, "hanzi": "大", "pinyin": "dà", "pos": "tt.", "vi": "lớn, to" },
+        { "no": 20, "hanzi": "病人", "pinyin": "bìngrén", "pos": "dt.", "vi": "bệnh nhân" },
+        { "no": 21, "hanzi": "多", "pinyin": "duō", "pos": "tt.", "vi": "nhiều" },
+        { "no": 22, "hanzi": "医生", "pinyin": "yīshēng", "pos": "dt.", "vi": "bác sĩ" },
+        { "no": 23, "hanzi": "工作", "pinyin": "gōngzuò", "pos": "đgt.", "vi": "làm việc" }
+      ],
+      "proper_nouns": [
+        { "hanzi": "胡医生", "pinyin": "Hú yīshēng", "vi": "bác sĩ Hồ" }
+      ],
+      "tips": [
+        "小语助力 (Tiểu Ngữ giúp sức): “小+姓氏”是对年纪比自己小的人的亲切称呼。“小 + họ” là cách xưng hô thân mật với những người ít tuổi hơn mình. (chỉ vào “小胡”)"
+      ],
+      "activities": [
+        "听两遍对话，选择正确答案。Nghe hội thoại hai lượt và chọn đáp án đúng. (audio 8-5) (1) 大医院里（ ）。A 人很少 rén hěn shǎo (ít)  B 病人多 bìngrén duō  C 医生不忙 yīshēng bù máng  (2) 胡医生家有（ ）医生。A 一个 yí gè  B 两个 liǎng gè  C 三个 sān gè",
+        "分角色朗读对话。Phân vai đọc to đoạn hội thoại.",
+        "根据课文内容回答问题。Trả lời câu hỏi theo nội dung bài khoá. (1) 胡医生的爸爸在哪儿工作？Bố của bác sĩ Hồ làm việc ở đâu? (2) 胡医生的爸爸工作忙吗？Bố của bác sĩ Hồ làm việc có bận không?"
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "title_zh": "方位词",
+      "title_vi": "Phương vị từ",
+      "explanation_zh": "本册学习的表达方向、位置的方位词有：上、下、里、外、前、后、外边。",
+      "explanation_vi": "Các phương vị từ dùng để diễn đạt phương hướng và vị trí được giới thiệu trong quyển sách này gồm có: 上, 下, 里, 外, 前, 后 và 外边.",
+      "pattern": "N + 上/下/里/外/前/后/外边",
+      "examples": [
+        { "zh": "房间里有一只小猫。", "pinyin": "", "vi": "" },
+        { "zh": "我们去书店外吧。", "pinyin": "", "vi": "" },
+        { "zh": "小雪的手机在桌子上呢。", "pinyin": "", "vi": "" }
+      ]
+    },
+    {
+      "title_zh": "介词“在”",
+      "title_vi": "Giới từ “在”",
+      "explanation_zh": "介词“在”和表示位置、处所的词语组合，在动词前，表示在什么位置、处所做什么。",
+      "explanation_vi": "Cấu trúc được kết hợp bởi giới từ “在” và từ ngữ chỉ vị trí, nơi chốn thường đứng trước động từ, biểu thị vị trí, nơi chốn diễn ra hành động.",
+      "pattern": "S + 在 + nơi chốn + V (+O)",
+      "examples": [
+        { "zh": "我在学校吃午饭。", "pinyin": "", "vi": "" },
+        { "zh": "他爸爸在医院工作。", "pinyin": "", "vi": "" },
+        { "zh": "你在哪儿买菜？", "pinyin": "", "vi": "" }
+      ]
+    },
+    {
+      "title_zh": "能愿动词“能”",
+      "title_vi": "Động từ năng nguyện “能”",
+      "explanation_zh": "能愿动词“能”位于动词前，表示有能力、有条件或可能做某事。",
+      "explanation_vi": "Động từ năng nguyện “能” đứng trước động từ, biểu thị có năng lực, điều kiện hoặc khả năng làm một việc gì đó.",
+      "pattern": "S + 能 / 不能 + V",
+      "examples": [
+        { "zh": "下午两点你能到吗？", "pinyin": "", "vi": "" },
+        { "zh": "爸爸能去。", "pinyin": "", "vi": "" },
+        { "zh": "我不能去学校吃午饭。", "pinyin": "", "vi": "" }
+      ]
+    }
+  ],
+  "pronunciation": [],
+  "hanzi": [],
+  "culture": [],
+  "exercises": [
+    { "type_vi": "Chọn từ thích hợp điền vào chỗ trống (选词填空). Lựa chọn: A 哪儿  B 在  C 桌子  D 书店  E 能", "sample": "(1) 胡医生的爸爸______医院工作。 (2) 我下午两点______到学校。 (3) 陈天中：小猫在______呢？白家月：小猫在______下。 (4) 白家月：我们去______，你去吗？李文：我现在有事，不能去。" },
+    { "type_vi": "Sử dụng từ ngữ và điểm ngôn ngữ đã học trong bài để miêu tả các hình ảnh (用本课新学的词语和语言点描述图片)", "sample": "医生______。/ 我们在______见吧。/ 你______去______吗？/ 桌子上______。" },
+    { "type_vi": "Hoạt động trên lớp (课堂活动) – 双人活动 Hoạt động theo nhóm hai người: 两人一组，使用以下词语对话。Hai người một nhóm, sử dụng các từ ngữ sau để hội thoại: 哪儿 东西 呢 下 小猫 吃 在", "sample": "小语的例子: A：你的手机在哪儿？ B：我的手机在桌子上。你的手机呢？ A：我的手机在家里。……" }
+  ],
+  "notes": [
+    "Book page = file number for 'b' images and file number − 1 for 'a' images (lesson 8 starts on left page s055a = p.054).",
+    "No 小语的彩蛋 (video/culture) box in this lesson.",
+    "Grammar examples printed without pinyin/Vietnamese.",
+    "Grammar point 1 (方位词) is on p.056 after Text 1; points 2–3 on p.057–058 after Text 2.",
+    "忙 máng appears in Text 3 but is not listed in this lesson's vocab table.",
+    "The 'pattern' fields are summaries added by the transcriber, not printed formulas.",
+    "Lesson 9 (我明天上午在学校学习) begins on s061b = p.061 and is not transcribed here."
+  ]
+}

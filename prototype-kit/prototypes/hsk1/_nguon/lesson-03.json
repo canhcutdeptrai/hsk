@@ -1,0 +1,148 @@
+{
+  "lesson": 3,
+  "title_zh": "我是中国人",
+  "title_pinyin": "Wǒ shì Zhōngguó rén",
+  "title_vi": "Mình là người Trung Quốc",
+  "book_pages": "10-17",
+  "image_files": ["s011a", "s011b", "s013a", "s013b", "s015a", "s015b", "s017a", "s017b"],
+  "objectives_vi": [
+    "能听懂并使用“是”字句表达等同或类属。Có thể nghe hiểu và sử dụng được câu chữ “是” để diễn đạt sự đồng nhất hoặc phân loại.",
+    "掌握结构助词“的”的用法。Nắm vững cách dùng của trợ từ kết cấu “的”.",
+    "掌握用“吗”的是非问句的用法。Nắm vững cách dùng của câu hỏi “có... (hay) không” sử dụng từ “吗”."
+  ],
+  "texts": [
+    {
+      "id": 1,
+      "scene_zh": "在校园里，李文和白家月第一次相遇，两人继续聊天儿。",
+      "scene_vi": "Lý Văn và Bạch Gia Nguyệt gặp nhau lần đầu, hai người tiếp tục trò chuyện trong khuôn viên trường.",
+      "dialogue": [
+        { "speaker_zh": "李文", "speaker_pinyin": "Lǐ Wén", "zh": "我是中国人。", "pinyin": "Wǒ shì Zhōngguó rén.", "vi": "Mình là người Trung Quốc." },
+        { "speaker_zh": "白家月", "speaker_pinyin": "Bái Jiāyuè", "zh": "我是法国人。我的中文老师也是中国人。", "pinyin": "Wǒ shì Fǎguó rén. Wǒ de Zhōngwén lǎoshī yě shì Zhōngguó rén.", "vi": "Mình là người Pháp. Giáo viên tiếng Trung Quốc của mình cũng là người Trung Quốc." }
+      ],
+      "vocab": [
+        { "no": 1, "hanzi": "人", "pinyin": "rén", "pos": "dt.", "vi": "người" },
+        { "no": 2, "hanzi": "的", "pinyin": "de", "pos": "trợ.", "vi": "của (dùng sau định ngữ)" }
+      ],
+      "proper_nouns": [
+        { "hanzi": "中国", "pinyin": "Zhōngguó", "vi": "Trung Quốc (tên nước)" },
+        { "hanzi": "法国", "pinyin": "Fǎguó", "vi": "Pháp (tên nước)" },
+        { "hanzi": "中文", "pinyin": "Zhōngwén", "vi": "tiếng Trung Quốc" }
+      ],
+      "tips": []
+    },
+    {
+      "id": 2,
+      "scene_zh": "在教室里，下课后，安妮在看陈天中手机里的照片。",
+      "scene_vi": "Sau giờ học, Annie đang xem ảnh trên điện thoại di động của Trần Thiên Trung ở trong lớp học.",
+      "dialogue": [
+        { "speaker_zh": "安妮", "speaker_pinyin": "Ānnī", "zh": "这是谁？", "pinyin": "Zhè shì shéi?", "vi": "Đây là ai vậy?" },
+        { "speaker_zh": "陈天中", "speaker_pinyin": "Chén Tiānzhōng", "zh": "这是我女朋友。", "pinyin": "Zhè shì wǒ nǚpéngyou.", "vi": "Đây là bạn gái mình." },
+        { "speaker_zh": "安妮", "speaker_pinyin": "Ānnī", "zh": "你女朋友是哪国人？", "pinyin": "Nǐ nǚpéngyou shì nǎ guó rén?", "vi": "Bạn gái của bạn là người nước nào?" },
+        { "speaker_zh": "陈天中", "speaker_pinyin": "Chén Tiānzhōng", "zh": "她也是泰国人。", "pinyin": "Tā yě shì Tàiguó rén.", "vi": "Cô ấy cũng là người Thái Lan." }
+      ],
+      "vocab": [
+        { "no": 3, "hanzi": "这", "pinyin": "zhè", "pos": "đt.", "vi": "này, đây" },
+        { "no": 4, "hanzi": "谁", "pinyin": "shéi/shuí", "pos": "đt.", "vi": "ai" },
+        { "no": 5, "hanzi": "女朋友", "pinyin": "nǚpéngyou", "pos": "dt.", "vi": "bạn gái, người yêu" },
+        { "no": 6, "hanzi": "哪", "pinyin": "nǎ", "pos": "đt.", "vi": "nào" },
+        { "no": 7, "hanzi": "国", "pinyin": "guó", "pos": "dt.", "vi": "quốc gia, đất nước" },
+        { "no": 8, "hanzi": "她", "pinyin": "tā", "pos": "đt.", "vi": "cô ấy, chị ấy, bạn ấy..." }
+      ],
+      "proper_nouns": [
+        { "hanzi": "泰国", "pinyin": "Tàiguó", "vi": "Thái Lan (tên nước)" }
+      ],
+      "tips": [
+        "小语助力 (Tiểu Ngữ giúp sức) — 谁: “谁”也可以读成“shuí”。Từ “谁” cũng có thể đọc là “shuí”."
+      ]
+    },
+    {
+      "id": 3,
+      "scene_zh": "在家里，王一雪给王一飞打视频电话。",
+      "scene_vi": "Vương Nhất Tuyết đang gọi video cho Vương Nhất Phi ở trong nhà.",
+      "dialogue": [
+        { "speaker_zh": "王一雪", "speaker_pinyin": "Wáng Yīxuě", "zh": "喂，一飞！", "pinyin": "Wèi, Yīfēi!", "vi": "A lô, Nhất Phi à!" },
+        { "speaker_zh": "王一飞", "speaker_pinyin": "Wáng Yīfēi", "zh": "姐姐！", "pinyin": "Jiějie!", "vi": "Vâng, chị!" },
+        { "speaker_zh": "王一雪", "speaker_pinyin": "Wáng Yīxuě", "zh": "你工作还忙吗？", "pinyin": "Nǐ gōngzuò hái máng ma?", "vi": "Công việc của em vẫn bận lắm à?" },
+        { "speaker_zh": "王一飞", "speaker_pinyin": "Wáng Yīfēi", "zh": "对，还很忙。你也很忙吗？", "pinyin": "Duì, hái hěn máng. Nǐ yě hěn máng ma?", "vi": "Vâng, vẫn rất bận. Chị cũng bận lắm phải không?" },
+        { "speaker_zh": "王一雪", "speaker_pinyin": "Wáng Yīxuě", "zh": "我不太忙。我们很想你。", "pinyin": "Wǒ bú tài máng. Wǒmen hěn xiǎng nǐ.", "vi": "Chị không bận lắm. Mọi người đều rất nhớ em." },
+        { "speaker_zh": "王一飞", "speaker_pinyin": "Wáng Yīfēi", "zh": "我也想你们。", "pinyin": "Wǒ yě xiǎng nǐmen.", "vi": "Em cũng nhớ mọi người." }
+      ],
+      "vocab": [
+        { "no": 9, "hanzi": "喂", "pinyin": "wèi", "pos": "ct.", "vi": "a lô" },
+        { "no": 10, "hanzi": "姐姐", "pinyin": "jiějie", "pos": "dt.", "vi": "chị gái" },
+        { "no": 11, "hanzi": "工作", "pinyin": "gōngzuò", "pos": "dt.", "vi": "công việc" },
+        { "no": 12, "hanzi": "还", "pinyin": "hái", "pos": "phó.", "vi": "vẫn" },
+        { "no": 13, "hanzi": "忙", "pinyin": "máng", "pos": "tt.", "vi": "bận, bận rộn" },
+        { "no": 14, "hanzi": "吗", "pinyin": "ma", "pos": "trợ.", "vi": "... phải không? (dùng ở cuối câu để hỏi)" },
+        { "no": 15, "hanzi": "对", "pinyin": "duì", "pos": "tt.", "vi": "đúng" },
+        { "no": 16, "hanzi": "太", "pinyin": "tài", "pos": "phó.", "vi": "quá, lắm" },
+        { "no": 17, "hanzi": "我们", "pinyin": "wǒmen", "pos": "đt.", "vi": "chúng tôi, chúng ta (đại từ nhân xưng ngôi thứ nhất số nhiều)" },
+        { "no": 18, "hanzi": "想", "pinyin": "xiǎng", "pos": "đgt.", "vi": "nhớ" }
+      ],
+      "proper_nouns": [],
+      "tips": []
+    }
+  ],
+  "grammar": [
+    {
+      "title_zh": "“是”字句",
+      "title_vi": "Câu chữ “是”",
+      "explanation_vi": "表示人或事物等同什么或类属什么，否定形式是“不是”。Câu chữ “是” được dùng để định danh người hoặc sự vật, hình thức phủ định là “不是”.",
+      "pattern": "A + 是 + B；否定: A + 不是 + B",
+      "examples": [
+        { "zh": "我是法国人。", "pinyin": "", "vi": "" },
+        { "zh": "她是中文老师。", "pinyin": "", "vi": "" },
+        { "zh": "我老师不是法国人。", "pinyin": "", "vi": "" }
+      ]
+    },
+    {
+      "title_zh": "结构助词“的”",
+      "title_vi": "Trợ từ kết cấu “的”",
+      "explanation_vi": "结构助词“的”在定语和中心语之间，表达领属关系。Trợ từ kết cấu “的” được đặt giữa định ngữ và trung tâm ngữ để diễn đạt mối quan hệ sở hữu. 如果“的”前边是人称代词，后边是亲属称谓或指人的名词，“的”可省略。Trong trường hợp trước “的” là đại từ nhân xưng, sau “的” là từ chỉ quan hệ thân thuộc hoặc danh từ chỉ người, “的” có thể được lược bỏ.",
+      "pattern": "定语 + 的 + 中心语 (định ngữ + 的 + trung tâm ngữ)",
+      "examples": [
+        { "zh": "白家月的中文老师", "pinyin": "", "vi": "" },
+        { "zh": "你的名字", "pinyin": "", "vi": "" },
+        { "zh": "我老师", "pinyin": "", "vi": "" },
+        { "zh": "我学生", "pinyin": "", "vi": "" },
+        { "zh": "你同学", "pinyin": "", "vi": "" },
+        { "zh": "我妈妈", "pinyin": "", "vi": "(妈妈 māma, mẹ)" }
+      ]
+    },
+    {
+      "title_zh": "用“吗”的是非问句",
+      "title_vi": "Câu hỏi “có... (hay) không?” sử dụng từ “吗”",
+      "explanation_vi": "“吗”是语气助词，通常在句子末尾，表示疑问。基本结构：……吗？“吗” là trợ từ ngữ khí, thường được đặt ở cuối câu để tạo thành câu hỏi “có... (hay) không?” Cấu trúc cơ bản: ……吗?",
+      "pattern": "……吗？",
+      "examples": [
+        { "zh": "你也很忙吗？", "pinyin": "", "vi": "" },
+        { "zh": "你是他的中文老师吗？", "pinyin": "", "vi": "" },
+        { "zh": "你有姐姐吗？", "pinyin": "", "vi": "(有 yǒu, có)" }
+      ]
+    }
+  ],
+  "pronunciation": [
+    "跟读绕口令 (Cùng đọc bài vè, audio 3-7): 四是四，十是十。Sì shì sì, shí shì shí. 十四是十四，四十是四十。Shísì shì shísì, sìshí shì sìshí. — Bốn là bốn, mười là mười. Mười bốn là mười bốn, bốn mươi là bốn mươi."
+  ],
+  "hanzi": [],
+  "culture": [],
+  "exercises": [
+    { "type_vi": "Đọc to các câu (luyện ngữ pháp)", "sample": "大声朗读。Đọc to các câu sau. (1) 我是法国人。(2) 她是中文老师。(3) 我老师不是法国人。" },
+    { "type_vi": "Hoàn thành hội thoại (luyện trợ từ 的)", "sample": "完成对话。Hoàn thành hội thoại. (1) A：这是我（　）。B：老师，您好！ (2) 李文：请问，你（　）叫什么名字？白家月：我（　）叫王一飞。" },
+    { "type_vi": "Phân vai đọc to đoạn hội thoại", "sample": "分角色朗读对话。Phân vai đọc to đoạn hội thoại." },
+    { "type_vi": "Hội thoại theo cặp theo tình huống thực tế", "sample": "两人一组，根据实际情况对话。Hai người một nhóm, tiến hành hội thoại theo tình huống thực tế." },
+    { "type_vi": "Hỏi đáp theo cặp dựa vào hình ảnh giáo viên cung cấp", "sample": "两人一组，根据老师给出的图片模仿课文互相问答。Hai người một nhóm, dựa vào hình ảnh do giáo viên cung cấp, mô phỏng theo bài khoá để tiến hành giao tiếp." },
+    { "type_vi": "综合练习 — Chọn từ thích hợp điền vào chỗ trống", "sample": "选词填空。A 哪 B 吗 C 谁 D 中国人 E 想。(1) 你工作忙____？(2) 我很____你们。(3) 白家月：你是____国人？李文：我是____。(4) 白家月：她是____？安妮：她是陈天中的女朋友。" },
+    { "type_vi": "综合练习 — Sử dụng từ ngữ và điểm ngôn ngữ đã học để miêu tả hình ảnh", "sample": "用本课新学的词语和语言点描述图片。他____陈天中，是泰国人，他____也____泰国人。/ 王一飞是____中文老师，她____很____。" },
+    { "type_vi": "课堂活动 — Hoạt động theo nhóm nhiều người: giới thiệu lẫn nhau", "sample": "3~4人一组，互相介绍，然后请一组同学展示。Ba đến bốn người một nhóm, giới thiệu lẫn nhau, sau đó mời một nhóm lên trình bày trước lớp. 小语的例子: 我叫白家月，我是法国人。陈天中是我同学，他是……。……" },
+    { "type_vi": "学习小结 — Tổng kết học tập bài 1-3 (tự đánh giá: 理解 Đã hiểu / 会用 Đã biết dùng)", "sample": "汉语的基本语序，例如：我叫白家月。/ 招呼语：你好！/ 致谢语：谢谢！/ 告别语：再见！/ 致歉语：对不起。/ 自我介绍、互相介绍：我叫李文。/ “是”字句：我是学生。/ 结构助词“的”：我的中文老师。/ 用“吗”的是非问句：你是学生吗？" }
+  ],
+  "notes": [
+    "Grammar examples are printed in Chinese only (no pinyin/Vietnamese), except the glosses 妈妈 (māma, mẹ) and 有 (yǒu, có).",
+    "Grammar points are numbered 1-2 after text 1 (p.11) and 3 after text 3 (p.14).",
+    "In text 2 the dialogue says 她也是泰国人 although no earlier mention of Thai nationality appears in the dialogue (copied as printed; Chen Tianzhong is Thai per exercise on p.15).",
+    "Second dialogue line of text 3: Vietnamese box reads 'Vâng, chị!' for 姐姐！.",
+    "Pages 16-17 contain 课堂活动, 跟读绕口令 and 学习小结 (self-assessment covering lessons 1-3).",
+    "王一雪 (Wáng Yīxuě, Vương Nhất Tuyết) is not listed as a proper noun in the vocab table."
+  ]
+}

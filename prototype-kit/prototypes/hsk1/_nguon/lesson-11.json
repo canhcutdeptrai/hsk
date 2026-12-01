@@ -1,0 +1,187 @@
+{
+  "lesson": 11,
+  "title_zh": "我读大学呢",
+  "title_pinyin": "Wǒ dú dàxué ne",
+  "title_vi": "Em đang học đại học",
+  "book_pages": "078-085",
+  "image_files": ["s079a", "s079b", "s081a", "s081b", "s083a", "s083b", "s085a", "s085b"],
+  "objectives_vi": [
+    "能听懂并使用三种结构表达正在做的事情。Có thể nghe hiểu và sử dụng được ba cấu trúc diễn đạt hành động đang diễn ra.",
+    "能听懂并使用正反问格式进行提问。Có thể nghe hiểu và đặt câu hỏi bằng cấu trúc câu hỏi chính phản.",
+    "掌握能愿动词“要”表达想做、打算做的用法。Nắm vững cách sử dụng của động từ năng nguyện “要” để diễn đạt mong muốn làm gì hoặc dự định làm việc gì đó."
+  ],
+  "warmup": {
+    "instruction": "给下面的词语选择对应的图片。Lựa chọn hình ảnh tương ứng với các từ ngữ sau.",
+    "words": [
+      { "label": "A", "hanzi": "开车", "pinyin": "kāichē" },
+      { "label": "B", "hanzi": "睡觉", "pinyin": "shuìjiào" },
+      { "label": "C", "hanzi": "问", "pinyin": "wèn" },
+      { "label": "D", "hanzi": "饭店", "pinyin": "fàndiàn" },
+      { "label": "E", "hanzi": "找", "pinyin": "zhǎo" },
+      { "label": "F", "hanzi": "大学生", "pinyin": "dàxuéshēng" }
+    ]
+  },
+  "texts": [
+    {
+      "id": 1,
+      "scene_zh": "在路上，李文在找饭店，王一飞给他打电话。",
+      "scene_vi": "Lý Văn đang tìm nhà hàng trên đường đi, Vương Nhất Phi gọi điện cho anh ấy.",
+      "audio": "11-1",
+      "dialogue": [
+        { "speaker_zh": "王一飞", "speaker_pinyin": "Wáng Yīfēi", "zh": "喂，李文，你什么时候能到饭店？", "pinyin": "Wèi, Lǐ Wén, nǐ shénme shíhou néng dào fàndiàn?", "vi": "A lô, Lý Văn à, khi nào em có thể đến nhà hàng?" },
+        { "speaker_zh": "李文", "speaker_pinyin": "Lǐ Wén", "zh": "还不知道，正在找呢。它是不是在超市后边？", "pinyin": "Hái bù zhīdào, zhèngzài zhǎo ne. Tā shì bu shì zài chāoshì hòubian?", "vi": "Cũng không biết ạ, em đang tìm đây. Nó có phải ở phía sau siêu thị không?" },
+        { "speaker_zh": "王一飞", "speaker_pinyin": "Wáng Yīfēi", "zh": "是的。你开车没开车？", "pinyin": "Shì de. Nǐ kāichē méi kāichē?", "vi": "Đúng rồi. Em có lái xe không?" },
+        { "speaker_zh": "李文", "speaker_pinyin": "Lǐ Wén", "zh": "我没开车，坐车呢。", "pinyin": "Wǒ méi kāichē, zuò chē ne.", "vi": "Em không lái xe, đang đi taxi đây." }
+      ],
+      "vocab_audio": "11-2",
+      "vocab": [
+        { "no": 1, "hanzi": "时候", "pinyin": "shíhou", "pos": "dt.", "vi": "lúc, khi" },
+        { "no": 2, "hanzi": "饭店", "pinyin": "fàndiàn", "pos": "dt.", "vi": "nhà hàng, khách sạn" },
+        { "no": 3, "hanzi": "知道", "pinyin": "zhīdào", "pos": "đgt.", "vi": "biết, nhận ra" },
+        { "no": 4, "hanzi": "正在", "pinyin": "zhèngzài", "pos": "phó.", "vi": "đang (làm gì)" },
+        { "no": 5, "hanzi": "找", "pinyin": "zhǎo", "pos": "đgt.", "vi": "tìm, kiếm" },
+        { "no": 6, "hanzi": "开车", "pinyin": "kāichē", "pos": "đgt.", "vi": "lái xe (ô tô)" },
+        { "no": 7, "hanzi": "车", "pinyin": "chē", "pos": "dt.", "vi": "xe" }
+      ],
+      "proper_nouns": [],
+      "tips": [],
+      "activities": [
+        "分角色朗读对话。Phân vai đọc to đoạn hội thoại.",
+        "两人一组，根据实际情况对话。Hai người một nhóm, tiến hành hội thoại theo tình huống thực tế."
+      ]
+    },
+    {
+      "id": 2,
+      "scene_zh": "在饭店里，王一飞和李文见面后聊天儿。",
+      "scene_vi": "Vương Nhất Phi và Lý Văn trò chuyện sau khi gặp nhau tại nhà hàng.",
+      "audio": "11-3",
+      "listening": [
+        { "q_zh": "李文（　）读大学。", "q_pinyin": "Lǐ Wén ( ) dú dàxué.", "options": ["A 不 bù", "B 没 méi", "C 在 zài"] },
+        { "q_zh": "李文很忙，有很多（　）。", "q_pinyin": "Lǐ Wén hěn máng, yǒu hěn duō ( ).", "options": ["A 课 kè", "B 书 shū", "C 椅子 yǐzi"] }
+      ],
+      "dialogue": [
+        { "speaker_zh": "王一飞", "speaker_pinyin": "Wáng Yīfēi", "zh": "你还在读大学吗？", "pinyin": "Nǐ hái zài dú dàxué ma?", "vi": "Em vẫn đang học đại học à?" },
+        { "speaker_zh": "李文", "speaker_pinyin": "Lǐ Wén", "zh": "对，我读大学呢，还是大学生。", "pinyin": "Duì, wǒ dú dàxué ne, hái shì dàxuéshēng.", "vi": "Đúng vậy, em đang học đại học, vẫn đang là sinh viên." },
+        { "speaker_zh": "王一飞", "speaker_pinyin": "Wáng Yīfēi", "zh": "你们学习忙不忙？", "pinyin": "Nǐmen xuéxí máng bu máng?", "vi": "Các em học có bận không?" },
+        { "speaker_zh": "李文", "speaker_pinyin": "Lǐ Wén", "zh": "非常忙，我学医，我们的课很多。", "pinyin": "Fēicháng máng, wǒ xué yī, wǒmen de kè hěn duō.", "vi": "Bận lắm ạ, em học ngành y, chúng em có rất nhiều môn học." }
+      ],
+      "vocab_audio": "11-4",
+      "vocab": [
+        { "no": 8, "hanzi": "在", "pinyin": "zài", "pos": "phó.", "vi": "đang" },
+        { "no": 9, "hanzi": "读", "pinyin": "dú", "pos": "đgt.", "vi": "học, đọc" },
+        { "no": 10, "hanzi": "大学", "pinyin": "dàxué", "pos": "dt.", "vi": "đại học" },
+        { "no": 11, "hanzi": "大学生", "pinyin": "dàxuéshēng", "pos": "dt.", "vi": "sinh viên" },
+        { "no": 12, "hanzi": "学", "pinyin": "xué", "pos": "đgt.", "vi": "học" },
+        { "no": 13, "hanzi": "医", "pinyin": "yī", "pos": "dt.", "vi": "y, y học, y khoa" }
+      ],
+      "proper_nouns": [],
+      "tips": [],
+      "activities": [
+        "分角色朗读对话。Phân vai đọc to đoạn hội thoại.",
+        "两人一组，根据实际情况对话。Hai người một nhóm, tiến hành hội thoại theo tình huống thực tế."
+      ]
+    },
+    {
+      "id": 3,
+      "scene_zh": "星期六早上，刘明要去医院加班，出门前和女儿对话。",
+      "scene_vi": "Sáng thứ Bảy, Lưu Minh phải đến bệnh viện làm thêm giờ, anh trò chuyện với con gái trước khi ra khỏi nhà.",
+      "audio": "11-5",
+      "listening": [
+        { "q_zh": "弟弟正在（　）。", "q_pinyin": "Dìdi zhèngzài ( ).", "options": ["A 玩 wán", "B 起床 qǐchuáng", "C 睡觉 shuìjiào"] },
+        { "q_zh": "爸爸问姐姐，弟弟（　）超市。", "q_pinyin": "Bàba wèn jiějie, dìdi ( ) chāoshì.", "options": ["A 在 zài", "B 去 qù", "C 去不去 qù bu qù"] }
+      ],
+      "dialogue": [
+        { "speaker_zh": "刘明", "speaker_pinyin": "Liú Míng", "zh": "弟弟起床没起床呢？", "pinyin": "Dìdi qǐchuáng méi qǐchuáng ne?", "vi": "Em đã thức dậy chưa con?" },
+        { "speaker_zh": "刘小雪", "speaker_pinyin": "Liú Xiǎoxuě", "zh": "没起床呢，还在睡觉。", "pinyin": "Méi qǐchuáng ne, hái zài shuìjiào.", "vi": "Chưa thức dậy ạ, em vẫn còn đang ngủ." },
+        { "speaker_zh": "刘明", "speaker_pinyin": "Liú Míng", "zh": "还睡呢？他今天去不去那里？", "pinyin": "Hái shuì ne? Tā jīntiān qù bu qù nàlǐ?", "vi": "Vẫn còn ngủ à? Hôm nay em có đi đến đó không?" },
+        { "speaker_zh": "刘小雪", "speaker_pinyin": "Liú Xiǎoxuě", "zh": "去哪里？", "pinyin": "Qù nǎlǐ?", "vi": "Đi đâu ạ?" },
+        { "speaker_zh": "刘明", "speaker_pinyin": "Liú Míng", "zh": "去超市。", "pinyin": "Qù chāoshì.", "vi": "Đi siêu thị." },
+        { "speaker_zh": "刘小雪", "speaker_pinyin": "Liú Xiǎoxuě", "zh": "我昨天问他，他对我说，他不去，他今天要和小朋友玩。", "pinyin": "Wǒ zuótiān wèn tā, tā duì wǒ shuō, tā bú qù, tā jīntiān yào hé xiǎopéngyǒu wán.", "vi": "Hôm qua con hỏi em rồi. Em nói với con là em không đi, hôm nay em muốn chơi với các bạn." }
+      ],
+      "vocab_audio": "11-6",
+      "vocab": [
+        { "no": 14, "hanzi": "弟弟", "pinyin": "dìdi", "pos": "dt.", "vi": "em trai" },
+        { "no": 15, "hanzi": "起床", "pinyin": "qǐchuáng", "pos": "đgt.", "vi": "thức dậy, ngủ dậy, dậy" },
+        { "no": 16, "hanzi": "睡觉", "pinyin": "shuìjiào", "pos": "đgt.", "vi": "ngủ" },
+        { "no": 17, "hanzi": "睡", "pinyin": "shuì", "pos": "đgt.", "vi": "ngủ" },
+        { "no": 18, "hanzi": "那里", "pinyin": "nàlǐ", "pos": "đt.", "vi": "ở kia, chỗ đó" },
+        { "no": 19, "hanzi": "哪里", "pinyin": "nǎlǐ", "pos": "đt.", "vi": "đâu, chỗ nào, nơi nào" },
+        { "no": 20, "hanzi": "昨天", "pinyin": "zuótiān", "pos": "dt.", "vi": "hôm qua" },
+        { "no": 21, "hanzi": "问", "pinyin": "wèn", "pos": "đgt.", "vi": "hỏi" },
+        { "no": 22, "hanzi": "对", "pinyin": "duì", "pos": "giới.", "vi": "với, đối với" },
+        { "no": 23, "hanzi": "说", "pinyin": "shuō", "pos": "đgt.", "vi": "nói" },
+        { "no": 24, "hanzi": "要", "pinyin": "yào", "pos": "đtnn.", "vi": "cần, muốn, phải" },
+        { "no": 25, "hanzi": "小朋友", "pinyin": "xiǎopéngyǒu", "pos": "dt.", "vi": "bạn nhỏ" }
+      ],
+      "proper_nouns": [],
+      "tips": [],
+      "activities": [
+        "分角色朗读对话。Phân vai đọc to đoạn hội thoại.",
+        "根据课文内容回答问题。Trả lời câu hỏi theo nội dung bài khoá. (1) 弟弟起床没起床？Em trai đã thức dậy chưa? (2) 弟弟今天要做什么？Hôm nay em trai định làm gì?"
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "no": 1,
+      "title_zh": "正反问",
+      "title_vi": "Câu hỏi chính phản",
+      "explanation_zh": "正反问格式是“×+不/没+×”，“×”是动词或形容词。动词正反问使用“不/没”，形容词正反问使用“不”。",
+      "explanation_vi": "Cấu trúc của câu hỏi chính phản là “×+不/没+×”, “×” là động từ hoặc tính từ. Sử dụng “不/没” cho câu hỏi chính phản động từ và “不” cho câu hỏi chính phản tính từ.",
+      "pattern": "× + 不/没 + ×（× = động từ hoặc tính từ）",
+      "examples": [
+        { "zh": "它是不是在超市后边？", "pinyin": "", "vi": "" },
+        { "zh": "你去没去学校？", "pinyin": "", "vi": "" },
+        { "zh": "这件衣服好看不好看？", "pinyin": "", "vi": "" },
+        { "zh": "A：他去哪儿了？你知道不知道？ B：我不知道。", "pinyin": "", "vi": "" },
+        { "zh": "A：昨天你去没去书店？ B：我没去。", "pinyin": "", "vi": "" },
+        { "zh": "A：这件衣服贵不贵？ B：不贵。", "pinyin": "", "vi": "" }
+      ]
+    },
+    {
+      "no": 2,
+      "title_zh": "时间副词“在/正在”",
+      "title_vi": "Phó từ chỉ thời gian “在/正在”",
+      "explanation_zh": "时间副词“在/正在”位于动词前，表示动作正在进行或情况在继续。本课有两种形式：（1）在/正在+动词；（2）在/正在+动词+呢。此外，表达正在做的事情还有第三种形式：（3）动词+呢。否定回答时，使用副词“没（有）”。",
+      "explanation_vi": "Phó từ chỉ thời gian “在/正在” đứng trước động từ để biểu thị hành động đang diễn ra hoặc tình huống đang tiếp diễn. Trong bài học này giới thiệu hai hình thức: (1) 在/正在 + động từ; (2) 在/正在 + động từ + 呢. Ngoài ra, để diễn đạt đang làm việc gì có thể sử dụng hình thức thứ ba: (3) động từ + 呢. Khi trả lời phủ định, sử dụng phó từ “没 (有)”.",
+      "pattern": "(1) 在/正在 + V; (2) 在/正在 + V + 呢; (3) V + 呢; phủ định: 没(有) + V",
+      "examples": [
+        { "zh": "你还在读大学吗？", "pinyin": "", "vi": "" },
+        { "zh": "学生们在/正在上课呢。", "pinyin": "", "vi": "" },
+        { "zh": "我们读书呢。", "pinyin": "", "vi": "" },
+        { "zh": "A：你在做什么呢？ B：我正在看电视。", "pinyin": "", "vi": "" },
+        { "zh": "A：我去看电影，你去不去？ B：我在学习呢，不想去。", "pinyin": "", "vi": "" },
+        { "zh": "A：你在买菜吗？ B：我没买菜，买水果呢。", "pinyin": "", "vi": "" }
+      ]
+    },
+    {
+      "no": 3,
+      "title_zh": "能愿动词“要”",
+      "title_vi": "Động từ năng nguyện “要”",
+      "explanation_zh": "能愿动词“要”在动词前，表示想做、打算做。",
+      "explanation_vi": "Động từ năng nguyện “要” đặt trước động từ, biểu thị mong muốn hoặc dự định làm việc gì đó.",
+      "pattern": "S + 要 + V",
+      "examples": [
+        { "zh": "他今天要和小朋友玩。", "pinyin": "", "vi": "" },
+        { "zh": "妈妈要去超市。", "pinyin": "", "vi": "" },
+        { "zh": "白家月要在家里学中文。", "pinyin": "", "vi": "" }
+      ]
+    }
+  ],
+  "pronunciation": [],
+  "hanzi": [],
+  "culture": [],
+  "exercises": [
+    { "type_vi": "Khởi động: chọn hình ảnh tương ứng với từ ngữ (开车, 睡觉, 问, 饭店, 找, 大学生)", "sample": "给下面的词语选择对应的图片。" },
+    { "type_vi": "Nghe hội thoại hai lượt và chọn đáp án đúng (Bài khoá 2, 3)", "sample": "李文（　）读大学。A 不 B 没 C 在" },
+    { "type_vi": "Tổng hợp: chọn từ thích hợp điền vào chỗ trống (A 那里 B 睡觉 C 去不去 D 要 E 正在)", "sample": "（1）你＿＿超市？（2）她没在看电视，＿＿学习呢。（3）弟弟：姐姐，我们去＿＿玩吧，好不好？姐姐：我不去，我＿＿读书。（4）妈妈：爸爸在做什么？孩子：他在＿＿呢。" },
+    { "type_vi": "Tổng hợp: sử dụng từ ngữ và điểm ngôn ngữ đã học để miêu tả hình ảnh", "sample": "我们＿＿。／桌子上＿＿书？／弟弟＿＿睡觉，在学习呢，他明天＿＿。／她＿＿看电视，＿＿。" },
+    { "type_vi": "Hoạt động trên lớp: hoạt động theo nhóm hai người, lần lượt hỏi và trả lời về việc có làm hay không làm một việc nào đó", "sample": "两人一组，互相问答做不做某事。小语的例子：A：你去不去吃午饭？ B：我不去。 A：你在做什么？ B：我在学中文呢。你学不学？……" }
+  ],
+  "notes": [
+    "Lesson 11 spans printed pages 078–085 (files s079a–s085b).",
+    "No tip boxes (小语助力), pronunciation, hanzi or culture sections in this lesson.",
+    "Grammar example sentences are printed in Chinese only (no pinyin/Vietnamese); those fields left empty.",
+    "Text 1 Vietnamese box renders 坐车呢 as 'đang đi taxi đây' — copied as printed. Text 3 Vietnamese box: Lưu Tiểu Tuyết refers to her brother as 'em' and Lưu Minh says 'em' for the son — copied as printed."
+  ]
+}

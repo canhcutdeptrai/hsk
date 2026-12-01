@@ -1,0 +1,116 @@
+{
+  "lesson": 2,
+  "title_zh": "我叫李文",
+  "title_pinyin": "Wǒ jiào Lǐ Wén",
+  "title_vi": "Mình tên là Lý Văn",
+  "book_pages": "5-9",
+  "image_files": ["s005b", "s007a", "s007b", "s009a", "s009b"],
+  "objectives_vi": [
+    "能听懂并使用中文姓名自我介绍。Có thể nghe hiểu và tự giới thiệu họ tên mình bằng tiếng Trung Quốc.",
+    "能听懂并使用致歉语，用“对不起”和“没关系”表达歉意和回应。Có thể nghe hiểu và sử dụng được cách nói xin lỗi, biết dùng “对不起” để xin lỗi và đáp lại bằng “没关系”.",
+    "掌握汉语的基本语序。Nắm vững trật tự từ cơ bản của câu trong tiếng Trung Quốc.",
+    "了解中文姓名的构成。Hiểu về cấu trúc họ tên của người Trung Quốc."
+  ],
+  "texts": [
+    {
+      "id": 1,
+      "scene_zh": "在教室里，王一飞在认识学生。",
+      "scene_vi": "Vương Nhất Phi đang làm quen với học sinh ở trong lớp học.",
+      "dialogue": [
+        { "speaker_zh": "王一飞", "speaker_pinyin": "Wáng Yīfēi", "zh": "请问，你叫什么名字？", "pinyin": "Qǐngwèn, nǐ jiào shénme míngzi?", "vi": "Xin hỏi, em tên là gì?" },
+        { "speaker_zh": "陈天中", "speaker_pinyin": "Chén Tiānzhōng", "zh": "我叫陈天中。", "pinyin": "Wǒ jiào Chén Tiānzhōng.", "vi": "Em tên là Trần Thiên Trung ạ." }
+      ],
+      "vocab": [
+        { "no": 1, "hanzi": "请问", "pinyin": "qǐngwèn", "pos": "đgt.", "vi": "xin hỏi" },
+        { "no": 2, "hanzi": "你", "pinyin": "nǐ", "pos": "đt.", "vi": "bạn, anh, chị, em... (đại từ nhân xưng ngôi thứ hai số ít)" },
+        { "no": 3, "hanzi": "叫", "pinyin": "jiào", "pos": "đgt.", "vi": "gọi là, tên là" },
+        { "no": 4, "hanzi": "什么", "pinyin": "shénme", "pos": "đt.", "vi": "gì, cái gì" },
+        { "no": 5, "hanzi": "名字", "pinyin": "míngzi", "pos": "dt.", "vi": "tên" },
+        { "no": 6, "hanzi": "我", "pinyin": "wǒ", "pos": "đt.", "vi": "tôi, mình... (đại từ nhân xưng ngôi thứ nhất số ít)" }
+      ],
+      "proper_nouns": [],
+      "tips": [
+        "小语助力 (Tiểu Ngữ giúp sức) — 请问: 敬辞，请求对方回答问题。Đây là một kính ngữ, được sử dụng khi đề nghị ai đó trả lời câu hỏi."
+      ]
+    },
+    {
+      "id": 2,
+      "scene_zh": "在校园里，陈天中和白家月打招呼时认错了人。",
+      "scene_vi": "Trần Thiên Trung đã nhầm Bạch Gia Nguyệt với người khác khi chào hỏi cô ấy ở trong khuôn viên trường.",
+      "dialogue": [
+        { "speaker_zh": "陈天中", "speaker_pinyin": "Chén Tiānzhōng", "zh": "你好，安妮！", "pinyin": "Nǐ hǎo, Ānnī!", "vi": "Chào Annie!" },
+        { "speaker_zh": "白家月", "speaker_pinyin": "Bái Jiāyuè", "zh": "你好，陈天中！我不是安妮，我是白家月。", "pinyin": "Nǐ hǎo, Chén Tiānzhōng! Wǒ bú shì Ānnī, wǒ shì Bái Jiāyuè.", "vi": "Chào Trần Thiên Trung! Mình không phải là Annie, mình là Bạch Gia Nguyệt." },
+        { "speaker_zh": "陈天中", "speaker_pinyin": "Chén Tiānzhōng", "zh": "对不起！", "pinyin": "Duìbuqǐ!", "vi": "Xin lỗi bạn!" },
+        { "speaker_zh": "白家月", "speaker_pinyin": "Bái Jiāyuè", "zh": "没关系！", "pinyin": "Méi guānxi!", "vi": "Không sao đâu!" }
+      ],
+      "vocab": [
+        { "no": 7, "hanzi": "不", "pinyin": "bù", "pos": "phó.", "vi": "không" },
+        { "no": 8, "hanzi": "是", "pinyin": "shì", "pos": "đgt.", "vi": "là" },
+        { "no": 9, "hanzi": "对不起", "pinyin": "duìbuqǐ", "pos": "đgt.", "vi": "xin lỗi" },
+        { "no": 10, "hanzi": "没关系", "pinyin": "méi guānxi", "pos": "", "vi": "không sao, không có gì" },
+        { "no": 11, "hanzi": "没事", "pinyin": "méishì", "pos": "đgt.", "vi": "không sao, không có gì" }
+      ],
+      "proper_nouns": [],
+      "tips": [
+        "小语助力 (Tiểu Ngữ giúp sức) — 没关系: 在口语中也说“没事”或“没事没事”。Trong văn nói, mọi người cũng dùng “没事” hoặc “没事没事”."
+      ]
+    },
+    {
+      "id": 3,
+      "scene_zh": "在校园里，李文和白家月第一次相遇。",
+      "scene_vi": "Lý Văn và Bạch Gia Nguyệt lần đầu gặp nhau trong khuôn viên trường.",
+      "dialogue": [
+        { "speaker_zh": "李文", "speaker_pinyin": "Lǐ Wén", "zh": "你好！我叫李文。", "pinyin": "Nǐ hǎo! Wǒ jiào Lǐ Wén.", "vi": "Chào bạn! Mình tên là Lý Văn." },
+        { "speaker_zh": "白家月", "speaker_pinyin": "Bái Jiāyuè", "zh": "你好！我叫白家月。", "pinyin": "Nǐ hǎo! Wǒ jiào Bái Jiāyuè.", "vi": "Xin chào! Mình tên là Bạch Gia Nguyệt." },
+        { "speaker_zh": "李文", "speaker_pinyin": "Lǐ Wén", "zh": "很高兴认识你。", "pinyin": "Hěn gāoxìng rènshi nǐ.", "vi": "Rất vui được làm quen với bạn." },
+        { "speaker_zh": "白家月", "speaker_pinyin": "Bái Jiāyuè", "zh": "认识你我也很高兴。", "pinyin": "Rènshi nǐ wǒ yě hěn gāoxìng.", "vi": "Mình cũng rất vui được làm quen với bạn." }
+      ],
+      "vocab": [
+        { "no": 12, "hanzi": "很", "pinyin": "hěn", "pos": "phó.", "vi": "rất" },
+        { "no": 13, "hanzi": "高兴", "pinyin": "gāoxìng", "pos": "tt.", "vi": "vui, vui vẻ" },
+        { "no": 14, "hanzi": "认识", "pinyin": "rènshi", "pos": "đgt.", "vi": "quen, làm quen" },
+        { "no": 15, "hanzi": "也", "pinyin": "yě", "pos": "phó.", "vi": "cũng" }
+      ],
+      "proper_nouns": [],
+      "tips": [
+        "小语助力 (Tiểu Ngữ giúp sức) — 李文: 中国人的姓名：姓+名。Họ tên của người Trung Quốc gồm: họ + tên."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "title_zh": "汉语的基本语序",
+      "title_vi": "Trật tự từ cơ bản của câu trong tiếng Trung Quốc",
+      "explanation_vi": "汉语的基本语序是：主语+谓语+宾语。例如：我（主语）叫（谓语）陈天中（宾语）。Trật tự từ cơ bản của câu trong tiếng Trung Quốc là: Chủ ngữ + vị ngữ + tân ngữ. Ví dụ: 我 (chủ ngữ) 叫 (vị ngữ) 陈天中 (tân ngữ).",
+      "pattern": "主语 + 谓语 + 宾语 (Chủ ngữ + vị ngữ + tân ngữ)",
+      "examples": [
+        { "zh": "我叫陈天中。", "pinyin": "", "vi": "" },
+        { "zh": "你叫什么名字？", "pinyin": "", "vi": "" },
+        { "zh": "我叫白家月。", "pinyin": "", "vi": "" },
+        { "zh": "我是学生。", "pinyin": "", "vi": "" }
+      ]
+    }
+  ],
+  "pronunciation": [
+    "跟读绕口令 (Cùng đọc bài vè, audio 2-7): 七加一，再减一，加完减完等于几？加完减完还是七。Qī jiā yī, zài jiǎn yī, jiāwán jiǎnwán děngyú jǐ? Jiāwán jiǎnwán hái shì qī. — Bảy cộng một, lại trừ một. Cộng xong trừ xong thì bằng mấy? Cộng xong trừ xong vẫn là bảy."
+  ],
+  "hanzi": [],
+  "culture": [
+    { "title": "小语的彩蛋 (Món quà của Tiểu Ngữ): 世界各国的中文名称 — Tên tiếng Trung Quốc của các nước trên thế giới", "summary_vi": "Mục mở rộng (nội dung số/tương tác, không in chi tiết trong sách)." },
+    { "title": "中国人的姓名 (Họ tên người Trung Quốc)", "summary_vi": "Họ tên của người Trung Quốc gồm: họ + tên (姓+名), ví dụ 李文 (Lǐ Wén)." }
+  ],
+  "exercises": [
+    { "type_vi": "Phân vai đọc to đoạn hội thoại", "sample": "分角色朗读对话。Phân vai đọc to đoạn hội thoại." },
+    { "type_vi": "Hỏi đáp theo cặp bằng tên thật", "sample": "两人一组，用自己的名字互相问答。Hai người một nhóm, hỏi và trả lời bằng tên thật của mình." },
+    { "type_vi": "Hội thoại theo cặp bằng họ tên thật", "sample": "两人一组，用真实姓名对话。Hai người một nhóm, tiến hành hội thoại với nhau bằng họ tên thật." },
+    { "type_vi": "Tự giới thiệu theo cặp", "sample": "两人一组，用自己的名字自我介绍。Hai người một nhóm, tự giới thiệu mình bằng tên thật." },
+    { "type_vi": "Đọc to các câu (luyện ngữ pháp trật tự từ)", "sample": "大声朗读。Đọc to các câu sau. (1) 你叫什么名字？(2) 我叫白家月。(3) 我是学生。" }
+  ],
+  "notes": [
+    "Grammar examples (1)-(3) are printed in Chinese only, without pinyin or Vietnamese translation; the first example 我叫陈天中 comes from the explanation.",
+    "Vocab no.10 没关系 has no part-of-speech abbreviation printed.",
+    "No 专有名词 (proper nouns) table printed in Lesson 2; names in dialogues: 陈天中 Chén Tiānzhōng (Trần Thiên Trung), 白家月 Bái Jiāyuè (Bạch Gia Nguyệt), 安妮 Ānnī (Annie), 李文 Lǐ Wén (Lý Văn).",
+    "Dialogue line 2 of text 2: 不 is printed with pinyin 'bú' (tone sandhi before 是), while vocab lists 'bù'.",
+    "Lesson 2 has no hanzi section; the 小语的彩蛋 section on p.9 only shows a title (digital content)."
+  ]
+}
