@@ -1,0 +1,41 @@
+{
+ "source": "Giáo trình New HSK 1 (新HSK教程 1), bản tiếng Việt — chép từ bản scan, 2026-11-18",
+ "pass": 8,
+ "quizSize": 10,
+ "minutesPerSession": 60,
+ "weeks": [
+  {"week": 1, "lessons": [1, 2, 3], "theme": "Chào hỏi & làm quen",
+   "goal": "Chào hỏi, cảm ơn, tạm biệt; giới thiệu tên và quốc tịch; câu chữ 是, câu hỏi 吗.",
+   "review": "Tự đánh giá Bài 1–3 (学习小结, giáo trình tr. 16–17)"},
+  {"week": 2, "lessons": [4, 5, 6], "theme": "Gia đình, ngày tháng & liên lạc",
+   "goal": "Nói về gia đình và số đếm; ngày, tháng, thứ; xin số điện thoại, rủ đi đâu đó.",
+   "review": "Tự đánh giá Bài 4–6 (学习小结, giáo trình tr. 43–44)"},
+  {"week": 3, "lessons": [7, 8, 9], "theme": "Giờ giấc, nơi làm việc & lịch học",
+   "goal": "Hỏi – nói giờ; nơi làm việc và vị trí (方位词, 在); sắp xếp lịch học theo thời gian, địa điểm.",
+   "review": "Tự đánh giá Bài 7–9 (学习小结, giáo trình tr. 68–69)"},
+  {"week": 4, "lessons": [10, 11, 12], "theme": "Mua sắm, việc học & thời tiết",
+   "goal": "Hỏi giá và trả tiền; nói việc đang làm (在/正在); mô tả thời tiết, thay đổi với 了.",
+   "review": "Tự đánh giá Bài 10–12 (学习小结, giáo trình tr. 93–94)"},
+  {"week": 5, "lessons": [13, 14, 15], "theme": "Nhà hàng, giải trí & du lịch",
+   "goal": "Gọi món, nhờ vả lịch sự (可以, 一下); kể việc đã làm (了); hẹn gặp khi đi du lịch.",
+   "review": "Tự đánh giá Bài 13–15 (学习小结, giáo trình tr. 120–121)"},
+  {"week": 6, "lessons": [], "theme": "Tổng ôn & luyện đề HSK 1",
+   "goal": "Ôn toàn bộ bảng từ vựng của sách, làm lại phần Luyện tập các bài chưa đạt, thi thử HSK 1.",
+   "review": "Thi thử HSK 1 (nghe + đọc)"}
+ ],
+ "weekSessions": [
+  "Buổi 1 — Bài thứ nhất của tuần",
+  "Buổi 2 — Bài thứ hai của tuần",
+  "Buổi 3 — Bài thứ ba của tuần",
+  "Buổi 4 — Ôn tập: tự đánh giá theo trang 学习小结 của sách",
+  "Buổi 5 — Luyện nghe – nói: đọc theo và nhập vai 9 bài khoá trong tuần",
+  "Buổi 6 — Kiểm tra tuần: làm lại phần Luyện tập của 3 bài, mục tiêu từ 8/10"
+ ],
+ "tasks": [
+  {"id": "warmup", "label": "Khởi động — đọc mục tiêu và tình huống của 3 bài khoá", "min": 5},
+  {"id": "texts", "label": "Bài khoá — nghe, đọc theo 3 hội thoại; tắt phiên âm để tự kiểm", "min": 20},
+  {"id": "vocab", "label": "Từ mới — học {v} từ, nghe phát âm từng từ", "min": 15},
+  {"id": "grammar", "label": "Ngữ pháp — {g}", "min": 10},
+  {"id": "practice", "label": "Luyện tập — làm bài trắc nghiệm, đạt từ {pass}/{size} (tự đánh dấu khi đạt)", "min": 10}
+ ]
+}

@@ -1,0 +1,849 @@
+[
+ {
+  "lesson": 1,
+  "title": "AI小语，你好！",
+  "notes": [
+   {
+    "title": "你好 đọc là \"ní hǎo\"",
+    "body": "Hai thanh 3 liền nhau — âm đầu đọc thành thanh 2. Đây là quy tắc biến điệu gặp nhiều nhất."
+   },
+   {
+    "title": "您 là dạng kính trọng của 你",
+    "body": "Dùng với thầy cô, người lớn tuổi, khách hàng: 老师，您好！ Không có dạng số nhiều \"您们\" trong văn nói chuẩn."
+   },
+   {
+    "title": "们 chỉ dùng cho người",
+    "body": "你们, 我们, 同学们, 老师们. Đã có số lượng cụ thể thì không thêm 们 (三个学生, không nói 三个学生们)."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "你好",
+    "pinyin": "nǐ hǎo",
+    "vi": "xin chào"
+   },
+   {
+    "zh": "不客气",
+    "pinyin": "bú kèqi",
+    "vi": "đừng khách sáo"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "早上好",
+    "pinyin": "zǎoshang hǎo",
+    "vi": "chào buổi sáng"
+   },
+   {
+    "zh": "晚安",
+    "pinyin": "wǎn'ān",
+    "vi": "chúc ngủ ngon"
+   },
+   {
+    "zh": "好久不见",
+    "pinyin": "hǎojiǔ bú jiàn",
+    "vi": "lâu rồi không gặp"
+   },
+   {
+    "zh": "不用谢",
+    "pinyin": "búyòng xiè",
+    "vi": "không cần cảm ơn (đáp lại 谢谢)"
+   }
+  ]
+ },
+ {
+  "lesson": 2,
+  "title": "我叫李文",
+  "notes": [
+   {
+    "title": "Trật tự câu giống tiếng Việt: Chủ ngữ + Động từ + Tân ngữ",
+    "body": "我叫李文 = Mình tên là Lý Văn. Từ để hỏi đứng đúng vị trí của câu trả lời: 你叫什么名字？"
+   },
+   {
+    "title": "很 thường chỉ để \"đệm\"",
+    "body": "我很高兴 nghĩa là \"mình vui\" — tính từ làm vị ngữ gần như luôn cần một phó từ đứng trước, 很 không nhất thiết là \"rất\"."
+   },
+   {
+    "title": "什么 đọc shénme, 认识 đọc rènshi",
+    "body": "Âm tiết thứ hai đọc nhẹ; 什 viết shén nhưng đọc lướt gần \"shém-me\"."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "什么",
+    "pinyin": "shénme",
+    "vi": "gì, cái gì"
+   },
+   {
+    "zh": "认识",
+    "pinyin": "rènshi",
+    "vi": "quen"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "您贵姓？",
+    "pinyin": "Nín guìxìng?",
+    "vi": "Quý danh của ngài là gì? (hỏi họ, lịch sự)"
+   },
+   {
+    "zh": "我姓李。",
+    "pinyin": "Wǒ xìng Lǐ.",
+    "vi": "Tôi họ Lý."
+   },
+   {
+    "zh": "认识你很高兴。",
+    "pinyin": "Rènshi nǐ hěn gāoxìng.",
+    "vi": "Rất vui được làm quen với bạn."
+   },
+   {
+    "zh": "请多关照。",
+    "pinyin": "Qǐng duō guānzhào.",
+    "vi": "Mong được giúp đỡ nhiều (khi mới quen, mới vào làm)."
+   }
+  ]
+ },
+ {
+  "lesson": 3,
+  "title": "我是中国人",
+  "notes": [
+   {
+    "title": "是 không đổi theo ngôi, phủ định là 不是 (bú shì)",
+    "body": "Không dùng 是 trước tính từ: nói 我很忙, không nói 我是忙."
+   },
+   {
+    "title": "的 được lược khi nói về người thân, nơi mình thuộc về",
+    "body": "我妈妈, 我老师, 我们学校 — nghe tự nhiên hơn 我的妈妈."
+   },
+   {
+    "title": "Câu hỏi 吗: giữ nguyên câu kể, thêm 吗 ở cuối",
+    "body": "你是老师吗？ Đã có từ để hỏi (谁, 什么, 哪) thì không thêm 吗."
+   },
+   {
+    "title": "谁 có hai cách đọc: shéi (khẩu ngữ) và shuí",
+    "body": "Cả hai đều đúng; nghe shéi nhiều hơn trong hội thoại."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "谁",
+    "pinyin": "shéi",
+    "vi": "ai"
+   },
+   {
+    "zh": "不是",
+    "pinyin": "bú shì",
+    "vi": "không phải"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "你是哪里人？",
+    "pinyin": "Nǐ shì nǎlǐ rén?",
+    "vi": "Bạn là người ở đâu?"
+   },
+   {
+    "zh": "我是越南人。",
+    "pinyin": "Wǒ shì Yuènán rén.",
+    "vi": "Tôi là người Việt Nam."
+   },
+   {
+    "zh": "我来自越南。",
+    "pinyin": "Wǒ láizì Yuènán.",
+    "vi": "Tôi đến từ Việt Nam."
+   },
+   {
+    "zh": "同事",
+    "pinyin": "tóngshì",
+    "vi": "đồng nghiệp"
+   }
+  ]
+ },
+ {
+  "lesson": 4,
+  "title": "我有两个孩子",
+  "notes": [
+   {
+    "title": "二 và 两: đếm số dùng 二, trước lượng từ dùng 两",
+    "body": "两个孩子, 两点, 两岁; nhưng 十二, 二十, 第二, số điện thoại vẫn đọc 二."
+   },
+   {
+    "title": "Phủ định của 有 là 没有, không bao giờ là 不有",
+    "body": "我没有哥哥。"
+   },
+   {
+    "title": "几 hỏi số nhỏ (dưới 10), 多少 hỏi số bất kỳ",
+    "body": "你家有几口人？ / 你们学校有多少学生？ Sau 几 bắt buộc có lượng từ; sau 多少 có thể bỏ."
+   },
+   {
+    "title": "Hỏi tuổi: 几岁 cho trẻ nhỏ, 多大 cho người từ khoảng 10 tuổi",
+    "body": "Với người lớn tuổi nên hỏi lịch sự hơn: 您多大年纪？ (mở rộng)."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "两个",
+    "pinyin": "liǎng gè",
+    "vi": "hai (cái, người)"
+   },
+   {
+    "zh": "没有",
+    "pinyin": "méiyǒu",
+    "vi": "không có"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "爷爷",
+    "pinyin": "yéye",
+    "vi": "ông nội"
+   },
+   {
+    "zh": "奶奶",
+    "pinyin": "nǎinai",
+    "vi": "bà nội"
+   },
+   {
+    "zh": "你结婚了吗？",
+    "pinyin": "Nǐ jiéhūn le ma?",
+    "vi": "Bạn kết hôn chưa?"
+   },
+   {
+    "zh": "您今年多大年纪？",
+    "pinyin": "Nín jīnnián duō dà niánjì?",
+    "vi": "Năm nay bác bao nhiêu tuổi? (hỏi người lớn tuổi)"
+   }
+  ]
+ },
+ {
+  "lesson": 5,
+  "title": "今天我休息",
+  "notes": [
+   {
+    "title": "Thời gian đi từ lớn đến nhỏ: năm → tháng → ngày → thứ",
+    "body": "2025年5月1日星期四 — ngược với tiếng Việt."
+   },
+   {
+    "title": "号 dùng khi nói, 日 dùng khi viết",
+    "body": "今天几号？ (nói) / 5月1日 (viết). 星期天 khẩu ngữ, 星期日 trang trọng hơn."
+   },
+   {
+    "title": "Nói ngày tháng không cần 是",
+    "body": "今天星期一。 Phủ định thì phải có: 今天不是星期一。"
+   },
+   {
+    "title": "会 là \"biết làm\" nhờ học",
+    "body": "我会做饭 = tôi biết nấu ăn. Phủ định 不会."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "星期天",
+    "pinyin": "Xīngqītiān",
+    "vi": "Chủ nhật"
+   },
+   {
+    "zh": "面条儿",
+    "pinyin": "miàntiáor",
+    "vi": "mì sợi"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "生日快乐！",
+    "pinyin": "Shēngrì kuàilè!",
+    "vi": "Chúc mừng sinh nhật!"
+   },
+   {
+    "zh": "周末",
+    "pinyin": "zhōumò",
+    "vi": "cuối tuần"
+   },
+   {
+    "zh": "上个星期",
+    "pinyin": "shàng ge xīngqī",
+    "vi": "tuần trước"
+   },
+   {
+    "zh": "下个月",
+    "pinyin": "xià ge yuè",
+    "vi": "tháng sau"
+   }
+  ]
+ },
+ {
+  "lesson": 6,
+  "title": "你的手机号是多少？",
+  "notes": [
+   {
+    "title": "Số điện thoại đọc từng chữ số, hỏi bằng 多少",
+    "body": "Trong số điện thoại, số 1 thường đọc yāo thay vì yī để khỏi lẫn với 7 qī (mở rộng — sách chưa nhắc)."
+   },
+   {
+    "title": "想 + động từ = muốn làm gì",
+    "body": "我想买牛奶。 Phủ định 不想. Khác 想 + người = nhớ (Bài 3: 我想你)."
+   },
+   {
+    "title": "Câu liên động: hành động xảy ra trước nói trước",
+    "body": "我去超市买东西 = đi siêu thị (để) mua đồ. Không đảo được như tiếng Việt \"mua đồ ở siêu thị\"."
+   },
+   {
+    "title": "去 đọc qù — chữ u ở đây là ü",
+    "body": "Sau j, q, x chữ u luôn là ü. 哪儿 nǎr là dạng cuốn lưỡi của 哪里."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "去",
+    "pinyin": "qù",
+    "vi": "đi"
+   },
+   {
+    "zh": "哪儿",
+    "pinyin": "nǎr",
+    "vi": "ở đâu"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "加个微信吧。",
+    "pinyin": "Jiā ge Wēixìn ba.",
+    "vi": "Kết bạn WeChat nhé."
+   },
+   {
+    "zh": "地铁",
+    "pinyin": "dìtiě",
+    "vi": "tàu điện ngầm"
+   },
+   {
+    "zh": "公共汽车",
+    "pinyin": "gōnggòng qìchē",
+    "vi": "xe buýt"
+   },
+   {
+    "zh": "打车",
+    "pinyin": "dǎchē",
+    "vi": "bắt taxi, gọi xe"
+   }
+  ]
+ },
+ {
+  "lesson": 7,
+  "title": "我晚上六点半下班",
+  "notes": [
+   {
+    "title": "Giờ: 点 (giờ) · 分 (phút) · 半 (rưỡi)",
+    "body": "六点半, 八点十分. 2 giờ là 两点, không nói 二点."
+   },
+   {
+    "title": "Từ chỉ thời gian đứng TRƯỚC động từ",
+    "body": "我晚上六点半下班 — không đặt thời gian cuối câu như tiếng Việt. Buổi (上午 / 下午 / 晚上) đứng trước giờ."
+   },
+   {
+    "title": "吧 làm câu thành lời rủ rê, đề nghị",
+    "body": "我们下午见吧 = chiều mình gặp nhé."
+   },
+   {
+    "title": "里, 上 sau danh từ thường đọc nhẹ",
+    "body": "家里 jiāli, 晚上 wǎnshang."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "两点",
+    "pinyin": "liǎng diǎn",
+    "vi": "hai giờ"
+   },
+   {
+    "zh": "晚上",
+    "pinyin": "wǎnshang",
+    "vi": "buổi tối"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "一刻",
+    "pinyin": "yí kè",
+    "vi": "15 phút (三点一刻 = 3 giờ 15)"
+   },
+   {
+    "zh": "差五分八点",
+    "pinyin": "chà wǔ fēn bā diǎn",
+    "vi": "8 giờ kém 5"
+   },
+   {
+    "zh": "从八点到十点",
+    "pinyin": "cóng bā diǎn dào shí diǎn",
+    "vi": "từ 8 giờ đến 10 giờ"
+   },
+   {
+    "zh": "迟到",
+    "pinyin": "chídào",
+    "vi": "đến muộn"
+   }
+  ]
+ },
+ {
+  "lesson": 8,
+  "title": "我爸爸也在医院工作",
+  "notes": [
+   {
+    "title": "在 + nơi chốn + động từ",
+    "body": "我爸爸在医院工作 — nơi chốn đứng trước động từ, ngược tiếng Việt \"làm việc ở bệnh viện\"."
+   },
+   {
+    "title": "Từ chỉ phương vị đứng SAU danh từ",
+    "body": "桌子上 (trên bàn), 房间里 (trong phòng), 学校前 (trước trường)."
+   },
+   {
+    "title": "能 là \"có thể\" do điều kiện cho phép",
+    "body": "Khác 会 (biết làm nhờ học, Bài 5): 我今天不能去。"
+   },
+   {
+    "title": "也 luôn đứng trước động từ / tính từ",
+    "body": "我也是学生 — không đặt 也 ở đầu hay cuối câu."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "医院",
+    "pinyin": "yīyuàn",
+    "vi": "bệnh viện"
+   },
+   {
+    "zh": "桌子上",
+    "pinyin": "zhuōzi shang",
+    "vi": "trên bàn"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "左边",
+    "pinyin": "zuǒbian",
+    "vi": "bên trái"
+   },
+   {
+    "zh": "右边",
+    "pinyin": "yòubian",
+    "vi": "bên phải"
+   },
+   {
+    "zh": "旁边",
+    "pinyin": "pángbiān",
+    "vi": "bên cạnh"
+   },
+   {
+    "zh": "我家离学校很近。",
+    "pinyin": "Wǒ jiā lí xuéxiào hěn jìn.",
+    "vi": "Nhà tôi cách trường rất gần. (离 = cách)"
+   }
+  ]
+ },
+ {
+  "lesson": 9,
+  "title": "我明天上午在学校学习",
+  "notes": [
+   {
+    "title": "Thứ tự trạng ngữ: Ai + KHI NÀO + Ở ĐÂU + làm gì",
+    "body": "我明天上午在学校学习 — nhớ khẩu quyết \"thời gian trước, nơi chốn sau, hành động cuối\"."
+   },
+   {
+    "title": "Câu tồn tại: nơi chốn + 有 + vật",
+    "body": "桌子上有一本书 = trên bàn có một quyển sách."
+   },
+   {
+    "title": "第 + số = số thứ tự",
+    "body": "第一, 第二 (không dùng 两). 一 trong 第一 giữ thanh 1."
+   },
+   {
+    "title": "边 trong 前边, 外边 đọc nhẹ",
+    "body": "qiánbian, wàibian."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "学习",
+    "pinyin": "xuéxí",
+    "vi": "học tập"
+   },
+   {
+    "zh": "前边",
+    "pinyin": "qiánbian",
+    "vi": "phía trước"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "先吃饭，然后看电影。",
+    "pinyin": "Xiān chīfàn, ránhòu kàn diànyǐng.",
+    "vi": "Ăn cơm trước, sau đó xem phim."
+   },
+   {
+    "zh": "以前",
+    "pinyin": "yǐqián",
+    "vi": "trước đây, trước khi"
+   },
+   {
+    "zh": "以后",
+    "pinyin": "yǐhòu",
+    "vi": "sau này, sau khi"
+   },
+   {
+    "zh": "一边听歌，一边学习。",
+    "pinyin": "Yìbiān tīng gē, yìbiān xuéxí.",
+    "vi": "Vừa nghe nhạc vừa học."
+   }
+  ]
+ },
+ {
+  "lesson": 10,
+  "title": "这儿的苹果真便宜！",
+  "notes": [
+   {
+    "title": "Tiền: 块 khi nói, 元 khi viết",
+    "body": "五块 = 五元. Số tiền + 钱: 多少钱？ = bao nhiêu tiền?"
+   },
+   {
+    "title": "Tính từ làm vị ngữ không cần 是",
+    "body": "苹果很便宜 / 这件衣服真好看. Khen, cảm thán dùng 真 hoặc 太…了."
+   },
+   {
+    "title": "便宜 đọc piányi",
+    "body": "Chữ 便 ở đây đọc pián (không phải biàn), âm 宜 đọc nhẹ."
+   },
+   {
+    "title": "怎么样 để hỏi ý kiến, tình trạng",
+    "body": "这件衣服怎么样？ — khác 怎么 (Bài 6) hỏi cách thức."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "便宜",
+    "pinyin": "piányi",
+    "vi": "rẻ"
+   },
+   {
+    "zh": "多少钱",
+    "pinyin": "duōshao qián",
+    "vi": "bao nhiêu tiền"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "便宜一点儿吧。",
+    "pinyin": "Piányi yìdiǎnr ba.",
+    "vi": "Rẻ hơn chút đi. (mặc cả)"
+   },
+   {
+    "zh": "打折",
+    "pinyin": "dǎzhé",
+    "vi": "giảm giá"
+   },
+   {
+    "zh": "可以扫码吗？",
+    "pinyin": "Kěyǐ sǎomǎ ma?",
+    "vi": "Quét mã (thanh toán) được không?"
+   },
+   {
+    "zh": "这个比那个便宜。",
+    "pinyin": "Zhège bǐ nàge piányi.",
+    "vi": "Cái này rẻ hơn cái kia. (比 = so sánh hơn)"
+   }
+  ]
+ },
+ {
+  "lesson": 11,
+  "title": "我读大学呢",
+  "notes": [
+   {
+    "title": "Hỏi chính phản: động từ + 不 + động từ",
+    "body": "你是不是学生？ / 你去不去？ Đã hỏi kiểu này thì không thêm 吗."
+   },
+   {
+    "title": "在 / 正在 + động từ (+ 呢) = đang làm gì",
+    "body": "我在开车呢。 Phủ định dùng 没(在), không dùng 不."
+   },
+   {
+    "title": "要 = cần, muốn, phải",
+    "body": "Sẽ gặp lại 要 ở Bài 13 (gọi món) và Bài 15 (mất bao lâu) — một chữ nhiều nghĩa."
+   },
+   {
+    "title": "睡觉 đọc shuìjiào",
+    "body": "Chữ 觉 ở đây đọc jiào; sang Bài 12 trong 觉得 lại đọc jué."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "正在",
+    "pinyin": "zhèngzài",
+    "vi": "đang"
+   },
+   {
+    "zh": "睡觉",
+    "pinyin": "shuìjiào",
+    "vi": "ngủ"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "你学什么专业？",
+    "pinyin": "Nǐ xué shénme zhuānyè?",
+    "vi": "Bạn học chuyên ngành gì?"
+   },
+   {
+    "zh": "毕业",
+    "pinyin": "bìyè",
+    "vi": "tốt nghiệp"
+   },
+   {
+    "zh": "已经",
+    "pinyin": "yǐjīng",
+    "vi": "đã… rồi"
+   },
+   {
+    "zh": "我一直在学习汉语。",
+    "pinyin": "Wǒ yìzhí zài xuéxí Hànyǔ.",
+    "vi": "Tôi vẫn luôn học tiếng Trung."
+   }
+  ]
+ },
+ {
+  "lesson": 12,
+  "title": "昨天下雪了",
+  "notes": [
+   {
+    "title": "了 cuối câu = tình hình đã thay đổi / việc đã xảy ra",
+    "body": "下雨了 = mưa rồi. Phủ định dùng 没 và bỏ 了: 昨天没下雪。"
+   },
+   {
+    "title": "太 + tính từ + 了",
+    "body": "太冷了！ Phủ định 不太冷 thì không có 了."
+   },
+   {
+    "title": "Câu thời tiết không cần chủ ngữ",
+    "body": "下雨了。/ 下雪了。 — không cần \"trời\"."
+   },
+   {
+    "title": "觉得 đọc juéde; 一点儿 đọc yìdiǎnr",
+    "body": "有点儿 + tính từ (hơi…, ý không hài lòng) khác tính từ + 一点儿 (… hơn một chút)."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "下雨了",
+    "pinyin": "xià yǔ le",
+    "vi": "mưa rồi"
+   },
+   {
+    "zh": "觉得",
+    "pinyin": "juéde",
+    "vi": "cảm thấy"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "晴天",
+    "pinyin": "qíngtiān",
+    "vi": "trời nắng"
+   },
+   {
+    "zh": "刮风",
+    "pinyin": "guā fēng",
+    "vi": "gió thổi"
+   },
+   {
+    "zh": "今天三十度。",
+    "pinyin": "Jīntiān sānshí dù.",
+    "vi": "Hôm nay 30 độ."
+   },
+   {
+    "zh": "天气越来越冷了。",
+    "pinyin": "Tiānqì yuè lái yuè lěng le.",
+    "vi": "Trời càng ngày càng lạnh. (越来越 = càng ngày càng)"
+   },
+   {
+    "zh": "感冒",
+    "pinyin": "gǎnmào",
+    "vi": "cảm, cảm cúm"
+   }
+  ]
+ },
+ {
+  "lesson": 13,
+  "title": "请给我一杯茶",
+  "notes": [
+   {
+    "title": "可以 để xin phép, đọc \"kéyǐ\"",
+    "body": "我可以坐这儿吗？ Trả lời: 可以。 / 不可以。"
+   },
+   {
+    "title": "Động từ + 一下 làm lời nói nhẹ nhàng",
+    "body": "请等一下, 我问一下. 一下 đọc yíxià (一 đổi thành thanh 2)."
+   },
+   {
+    "title": "给 + người + vật",
+    "body": "请给我一杯茶 — người nhận đứng trước vật. 给我 hai thanh 3 liền nhau, đọc \"géi wǒ\"."
+   },
+   {
+    "title": "Gọi phục vụ: 服务员！ Khách: 先生 / 女士",
+    "body": "Thêm 请 đầu câu là đủ lịch sự."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "可以",
+    "pinyin": "kěyǐ",
+    "vi": "có thể, được"
+   },
+   {
+    "zh": "一下",
+    "pinyin": "yíxià",
+    "vi": "một chút"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "菜单",
+    "pinyin": "càidān",
+    "vi": "thực đơn"
+   },
+   {
+    "zh": "买单！",
+    "pinyin": "Mǎidān!",
+    "vi": "Tính tiền!"
+   },
+   {
+    "zh": "打包",
+    "pinyin": "dǎbāo",
+    "vi": "gói mang về"
+   },
+   {
+    "zh": "不要辣。",
+    "pinyin": "Búyào là.",
+    "vi": "Không cay."
+   },
+   {
+    "zh": "请帮我一下。",
+    "pinyin": "Qǐng bāng wǒ yíxià.",
+    "vi": "Xin giúp tôi một chút."
+   }
+  ]
+ },
+ {
+  "lesson": 14,
+  "title": "我看了一个电影",
+  "notes": [
+   {
+    "title": "Động từ + 了 + số lượng + tân ngữ",
+    "body": "我看了一个电影。 Tân ngữ nên có số lượng hoặc định ngữ đi kèm."
+   },
+   {
+    "title": "Phủ định quá khứ: 没 + động từ, không có 了",
+    "body": "我没看电影。"
+   },
+   {
+    "title": "Từ ly hợp có thể tách đôi",
+    "body": "上学, 说话, 睡觉, 上课: 上了三年学 — phần chen vào đứng giữa hai chữ."
+   },
+   {
+    "title": "都 đứng sau cái được gom lại, trước động từ",
+    "body": "他们都是学生。 Không nói 都他们是学生."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "看了",
+    "pinyin": "kàn le",
+    "vi": "đã xem"
+   },
+   {
+    "zh": "都",
+    "pinyin": "dōu",
+    "vi": "đều"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "我去过北京。",
+    "pinyin": "Wǒ qùguo Běijīng.",
+    "vi": "Tôi đã từng đến Bắc Kinh. (过 = đã từng)"
+   },
+   {
+    "zh": "我还没吃饭呢。",
+    "pinyin": "Wǒ hái méi chīfàn ne.",
+    "vi": "Tôi vẫn chưa ăn cơm."
+   },
+   {
+    "zh": "电影票",
+    "pinyin": "diànyǐngpiào",
+    "vi": "vé xem phim"
+   },
+   {
+    "zh": "有意思",
+    "pinyin": "yǒu yìsi",
+    "vi": "thú vị"
+   }
+  ]
+ },
+ {
+  "lesson": 15,
+  "title": "大兴机场见！",
+  "notes": [
+   {
+    "title": "……，还 / 也…… nối hai ý ngang hàng",
+    "body": "我去了西安，还去了北京。 还 = thêm nữa; 也 = cũng."
+   },
+   {
+    "title": "要 + thời gian = mất bao lâu",
+    "body": "坐飞机要两个小时。 Lượng thời gian: 两个小时, 几天, 一年."
+   },
+   {
+    "title": "Địa điểm + 见 = hẹn gặp ở đâu",
+    "body": "大兴机场见！ / 明天见！ / 下午见！"
+   },
+   {
+    "title": "几 còn nghĩa \"vài\"",
+    "body": "我去了几天 = tôi đi vài ngày (không phải câu hỏi)."
+   }
+  ],
+  "examples": [
+   {
+    "zh": "小时",
+    "pinyin": "xiǎoshí",
+    "vi": "tiếng đồng hồ"
+   },
+   {
+    "zh": "机场",
+    "pinyin": "jīchǎng",
+    "vi": "sân bay"
+   }
+  ],
+  "extension": [
+   {
+    "zh": "护照",
+    "pinyin": "hùzhào",
+    "vi": "hộ chiếu"
+   },
+   {
+    "zh": "行李",
+    "pinyin": "xíngli",
+    "vi": "hành lý"
+   },
+   {
+    "zh": "酒店",
+    "pinyin": "jiǔdiàn",
+    "vi": "khách sạn"
+   },
+   {
+    "zh": "我打算去中国旅游。",
+    "pinyin": "Wǒ dǎsuàn qù Zhōngguó lǚyóu.",
+    "vi": "Tôi định đi du lịch Trung Quốc. (打算 = dự định)"
+   },
+   {
+    "zh": "一路平安！",
+    "pinyin": "Yílù píng'ān!",
+    "vi": "Thượng lộ bình an!"
+   }
+  ]
+ }
+]

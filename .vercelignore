@@ -1,0 +1,3 @@
+# Chỉ cần content/ + scripts/ + web/ để deploy
+*.pdf
+.DS_Store
