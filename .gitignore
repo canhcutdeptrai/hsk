@@ -2,5 +2,5 @@
 .vercel
 node_modules/
 
-# Sách gốc (bản scan) giữ ở máy, không đưa lên git
+# Tài liệu PDF không thuộc dự án
 *.pdf

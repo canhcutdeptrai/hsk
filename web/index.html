@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Học HSK 1 · Lộ trình 6 tuần</title>
-  <meta name="description" content="Tự học HSK 1 theo giáo trình New HSK 1: 15 bài trong 6 tuần, bài khoá có phát âm, từ mới, ngữ pháp, luyện tập và kiến thức phiên âm.">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <title>Học HSK 1</title>
+  <meta name="description" content="Học HSK 1 bằng tiếng Việt. Tra từ mới, xem cách ghép thanh mẫu và vận mẫu, luyện nghe và ôn ngữ pháp bằng thẻ nhớ.">
+  <meta name="theme-color" content="#f5f4fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191627" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="HSK 1">
@@ -16,17 +16,24 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-
-<header class="topbar">
-  <a class="brand" href="#/"><span class="brand-mark" lang="zh-Hans">汉</span><span>Học HSK 1</span></a>
-</header>
-<!-- Nằm ngoài header: backdrop-filter của header sẽ giữ phần tử position:fixed bên trong nó -->
-<nav class="nav" id="nav" aria-label="Điều hướng chính"></nav>
-
-<main id="app" tabindex="-1">
-  <noscript><p class="empty">Trang cần bật JavaScript để hiển thị bài học.</p></noscript>
-</main>
-
+<a class="skip-link" href="#app">Đến nội dung bài học</a>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand desktop-brand" href="#/"><span class="brand-mark" lang="zh-Hans" aria-hidden="true">汉</span><span>Học HSK 1</span></a>
+    <nav class="nav" id="nav" aria-label="Điều hướng chính"></nav>
+    <nav id="lesson-index" aria-label="Danh sách bài học"></nav>
+    <div id="side-progress"></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <a class="brand mobile-brand" href="#/"><span class="brand-mark" lang="zh-Hans" aria-hidden="true">汉</span><span>HSK 1</span></a>
+      <div id="toolbar"></div>
+    </header>
+    <main id="app" tabindex="-1">
+      <noscript><p class="empty">Trang cần bật JavaScript để hiển thị bài học.</p></noscript>
+    </main>
+  </div>
+</div>
 <script src="data/hsk1.js"></script>
 <script src="js/app.js"></script>
 </body>

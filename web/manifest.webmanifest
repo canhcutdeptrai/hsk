@@ -1,13 +1,13 @@
 {
-  "name": "Học HSK 1 · Lộ trình 6 tuần",
+  "name": "Học HSK 1",
   "short_name": "HSK 1",
-  "description": "Tự học HSK 1 theo giáo trình New HSK 1: 15 bài trong 6 tuần.",
+  "description": "Tự học HSK 1 theo giáo trình New HSK 1.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#006bff",
+  "background_color": "#f5f4fb",
+  "theme_color": "#5834ba",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
