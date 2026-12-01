@@ -228,6 +228,16 @@ main:focus { outline: none; }
 .notice strong { display: block; color: var(--primary); margin-bottom: 2px; }
 .notice.warning { background: var(--warning-subtle); } .notice.warning strong { color: var(--warning); }
 .notice.success { background: var(--success-subtle); } .notice.success strong { color: var(--success); }
+.voice-settings { margin-top: 4px; padding: 0 2px; }
+.voice-tools { display: flex; align-items: end; gap: 10px; padding: 4px 0 8px; }
+.voice-tools label { display: grid; flex: 1; gap: 4px; color: var(--text-2); font-size: 13px; font-weight: 600; }
+.voice-tools select { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.voice-tools .btn { flex: none; }
+
+@media (max-width: 430px) {
+  .voice-tools { align-items: stretch; flex-direction: column; }
+  .voice-tools .btn { width: 100%; }
+}
 
 /* ── Tiến độ ── */
 .progress { height: 8px; border-radius: 999px; background: var(--muted); overflow: hidden; }

@@ -92,46 +92,153 @@
 
   var PREFS = store('hsk1-prefs', { py: true, vi: true });
 
-  /* ── Phát âm (Web Speech API, giọng zh-CN) ── */
+  /* ── Phát âm (Web Speech API, ưu tiên giọng Quan thoại zh-CN) ── */
+  var TTS_VOICE_KEY = 'hsk1-tts-voice';
   var hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  var zhVoice = null, voicesLoaded = false;
+  var zhVoice = null, voicesLoaded = false, speechRun = 0, speechButton = null;
+  var speechStartTimer = 0, speechFailTimer = 0, speechProblem = '';
+
+  function chineseVoices() {
+    if (!hasTTS) return [];
+    return (window.speechSynthesis.getVoices() || []).filter(function (voice) {
+      return /^(zh|cmn)(?:[-_]|$)/i.test(voice.lang);
+    }).sort(function (a, b) {
+      function score(v) {
+        return (/^zh[-_](CN|Hans)/i.test(v.lang) ? 100 : 0) + (v.localService ? 10 : 0) + (v.default ? 1 : 0);
+      }
+      return score(b) - score(a) || a.name.localeCompare(b.name);
+    });
+  }
+  function preferredVoiceURI() { return store(TTS_VOICE_KEY, ''); }
+  function voiceOptions() {
+    var selected = preferredVoiceURI();
+    var options = '<option value=""' + (selected ? '' : ' selected') + '>Tự động · Quan thoại zh-CN</option>';
+    chineseVoices().forEach(function (voice) {
+      options += '<option value="' + esc(voice.voiceURI) + '"' + (voice.voiceURI === selected ? ' selected' : '') + '>' +
+        esc(voice.name + ' · ' + voice.lang + (voice.localService ? ' · trên máy' : '')) + '</option>';
+    });
+    return options;
+  }
+  function speechWarningText() {
+    if (!hasTTS) return 'Trình duyệt này không hỗ trợ đọc văn bản. Hãy mở trang bằng Chrome, Edge hoặc Safari.';
+    if (speechProblem) return speechProblem;
+    if (voicesLoaded && !zhVoice) return 'Chưa tìm thấy giọng tiếng Trung đã cài. Trình duyệt vẫn sẽ thử giọng zh-CN mặc định; nếu chưa nghe được, hãy cài giọng Quan thoại trong cài đặt ngôn ngữ hoặc trợ năng của máy.';
+    return '';
+  }
+  function ttsNeedsHelp() { return !hasTTS || !!speechProblem || (voicesLoaded && !zhVoice); }
+  function updateSpeechUI() {
+    var help = ttsNeedsHelp();
+    document.querySelectorAll('[data-tts-warning]').forEach(function (el) {
+      el.hidden = !help;
+      var detail = el.querySelector('[data-tts-message]');
+      if (detail) detail.textContent = speechWarningText();
+    });
+    document.querySelectorAll('[data-tts-voice]').forEach(function (select) {
+      select.innerHTML = voiceOptions();
+    });
+  }
   function pickVoice() {
     if (!hasTTS) return;
-    var vs = window.speechSynthesis.getVoices() || [];
-    voicesLoaded = vs.length > 0;
-    zhVoice = vs.find(function (v) { return /^zh[-_](CN|Hans)/i.test(v.lang); }) ||
-              vs.find(function (v) { return /^(cmn(?:[-_]|$)|zh(?:[-_](TW|SG|Hant)|$))/i.test(v.lang); }) || null;
-    var show = ttsMissing();
-    document.querySelectorAll('[data-tts-warning]').forEach(function (el) { el.hidden = !show; });
+    var voices = window.speechSynthesis.getVoices() || [];
+    voicesLoaded = voices.length > 0;
+    var preferred = preferredVoiceURI();
+    var candidates = chineseVoices();
+    zhVoice = candidates.find(function (voice) { return voice.voiceURI === preferred; }) || candidates[0] || null;
+    updateSpeechUI();
   }
-  function ttsMissing() { return !hasTTS || (voicesLoaded && !zhVoice); }
-  if (hasTTS) {
-    pickVoice();
-    if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', pickVoice);
+  function clearSpeechTimers() {
+    window.clearTimeout(speechStartTimer);
+    window.clearTimeout(speechFailTimer);
+  }
+  function finishSpeech(run) {
+    if (run !== speechRun) return;
+    clearSpeechTimers();
+    if (speechButton) speechButton.classList.remove('speaking');
+    speechButton = null;
+  }
+  function stopSpeech() {
+    speechRun++;
+    clearSpeechTimers();
+    if (hasTTS) window.speechSynthesis.cancel();
+    document.querySelectorAll('.speaking').forEach(function (el) { el.classList.remove('speaking'); });
+    speechButton = null;
+  }
+  function speechParts(text) {
+    var source = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!source) return [];
+    var sentences = source.match(/[^。！？!?；;]+[。！？!?；;]?/g) || [source];
+    var parts = [], current = '';
+    sentences.forEach(function (sentence) {
+      if (current && current.length + sentence.length > 72) { parts.push(current); current = ''; }
+      current += sentence;
+    });
+    if (current) parts.push(current);
+    return parts;
   }
   function say(text, rate, button) {
-    if (!text || ttsMissing()) { showSpeechWarning(); return; }
-    app.querySelector('.speaking')?.classList.remove('speaking');
+    if (!text) return;
+    if (!hasTTS) { showSpeechWarning(); return; }
+    var parts = speechParts(text), index = 0;
+    var run = ++speechRun;
+    clearSpeechTimers();
     window.speechSynthesis.cancel();
-    var u = new window.SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN';
-    if (zhVoice) u.voice = zhVoice;
-    u.rate = rate || 0.8;
-    u.onstart = function () { button.classList.add('speaking'); };
-    u.onend = function () { button.classList.remove('speaking'); };
-    u.onerror = function (event) {
-      button.classList.remove('speaking');
-      if (button.isConnected && event.error !== 'canceled' && event.error !== 'interrupted') showSpeechWarning();
-    };
-    window.speechSynthesis.speak(u);
+    document.querySelectorAll('.speaking').forEach(function (el) { el.classList.remove('speaking'); });
+    speechButton = button || null;
+    if (speechButton) speechButton.classList.add('speaking');
+    speechProblem = '';
+    updateSpeechUI();
+
+    function next() {
+      if (run !== speechRun) return;
+      if (index >= parts.length) { finishSpeech(run); return; }
+      var started = false;
+      var utterance = new window.SpeechSynthesisUtterance(parts[index++]);
+      utterance.lang = 'zh-CN';
+      if (zhVoice) utterance.voice = zhVoice;
+      utterance.rate = rate || 0.78;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      utterance.onstart = function () {
+        if (run !== speechRun) return;
+        started = true;
+        clearSpeechTimers();
+      };
+      utterance.onend = function () {
+        if (run !== speechRun) return;
+        clearSpeechTimers();
+        window.setTimeout(next, 45);
+      };
+      utterance.onerror = function (event) {
+        if (run !== speechRun || event.error === 'canceled' || event.error === 'interrupted') return;
+        speechProblem = 'Không thể phát giọng Quan thoại (' + (event.error || 'lỗi không xác định') + '). Hãy chọn giọng khác bên dưới hoặc cài thêm giọng tiếng Trung trên thiết bị.';
+        finishSpeech(run);
+        showSpeechWarning(speechProblem);
+      };
+      window.speechSynthesis.speak(utterance);
+      window.speechSynthesis.resume();
+      speechStartTimer = window.setTimeout(function () {
+        if (run === speechRun && !started) window.speechSynthesis.resume();
+      }, 350);
+      speechFailTimer = window.setTimeout(function () {
+        if (run !== speechRun || started || !window.speechSynthesis.pending) return;
+        speechProblem = 'Trình duyệt chưa khởi động được giọng đọc. Hãy chọn một giọng Quan thoại khác, bấm “Nghe thử”, hoặc tải lại trang.';
+        stopSpeech();
+        showSpeechWarning(speechProblem);
+      }, 4000);
+    }
+
+    /* Safari/iOS có thể im lặng nếu speak() chạy cùng nhịp với cancel(). */
+    window.setTimeout(next, 80);
   }
-  function showSpeechWarning() {
+  function showSpeechWarning(detail) {
+    if (detail) speechProblem = detail;
     var area = app.querySelector('#word-dialog[open] #word-dialog-content') || app;
     var message = area.querySelector('[data-tts-warning]');
     if (!message) {
       area.insertAdjacentHTML('afterbegin', ttsWarning());
       message = area.querySelector('[data-tts-warning]');
     }
+    updateSpeechUI();
     message.hidden = false;
   }
   function sayBtn(text, label) {
@@ -139,10 +246,19 @@
     return '<button type="button" class="say" title="' + esc(label) + '" aria-label="' + esc(label) + '" data-say="' + esc(text) + '">' + ICON.say + '</button>';
   }
   function ttsWarning() {
-    return '<div class="notice warning" role="status" data-tts-warning' + (ttsMissing() ? '' : ' hidden') + '><strong>Máy chưa có giọng đọc tiếng Trung</strong>' +
-      (hasTTS
-        ? 'Nút loa dùng giọng đọc của trình duyệt. Cài giọng Trung (Quan thoại) trong cài đặt ngôn ngữ / trợ năng của máy rồi tải lại trang.'
-        : 'Trình duyệt này không hỗ trợ đọc văn bản — mở trang bằng Chrome, Edge hoặc Safari để nghe phát âm.') + '</div>';
+    return '<div class="notice warning" role="status" data-tts-warning' + (ttsNeedsHelp() ? '' : ' hidden') + '><strong>Chưa phát được tiếng Trung</strong>' +
+      '<span data-tts-message>' + esc(speechWarningText()) + '</span></div>' +
+      (hasTTS ? '<details class="fold voice-settings"><summary>Cài đặt giọng đọc</summary><div class="voice-tools">' +
+        '<label>Giọng Quan thoại<select data-tts-voice>' + voiceOptions() + '</select></label>' +
+        '<button type="button" class="btn light sm" data-test-voice>' + ICON.say + 'Nghe thử</button></div>' +
+        '<p class="small muted">Ứng dụng đọc trực tiếp chữ Hán bằng giọng zh-CN. Chọn giọng “trên máy” để nghe ổn định khi ngoại tuyến.</p></details>' : '');
+  }
+  if (hasTTS) {
+    pickVoice();
+    if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', pickVoice);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && window.speechSynthesis.paused) window.speechSynthesis.resume();
+    });
   }
 
   /* ── Khối dùng chung ── */
@@ -756,7 +872,7 @@
 
   function render(keepScroll) {
     var r = route(), html, title = 'Học HSK 1';
-    if (hasTTS) window.speechSynthesis.cancel();
+    stopSpeech();
     if (r.name === 'lesson') {
       if (!location.hash || location.hash === '#/') history.replaceState(null, '', lessonURL(r.n, r.tab));
       if (P.lastLesson !== r.n) { P.lastLesson = r.n; save(STORE_KEY, P); }
@@ -786,6 +902,7 @@
   /* ═════════ SỰ KIỆN ═════════ */
   app.addEventListener('click', function (e) {
     var t = e.target, el;
+    if ((el = t.closest('[data-test-voice]'))) { say('你好！欢迎学习汉语。', 0.76, el); return; }
     if ((el = t.closest('[data-say]'))) { say(el.getAttribute('data-say'), route().name === 'knowledge' ? 0.75 : 0.8, el); return; }
     if ((el = t.closest('[data-word]'))) { selectWord(Number(el.dataset.word), true); return; }
     if (t.closest('[data-grammar]')) { grammarOpen = !grammarOpen; updateFlashcard(true); return; }
@@ -813,7 +930,13 @@
   });
   app.addEventListener('change', function (e) {
     var t = e.target;
-    if (t.matches('[data-task]')) {
+    if (t.matches('[data-tts-voice]')) {
+      stopSpeech();
+      speechProblem = '';
+      if (t.value) save(TTS_VOICE_KEY, t.value);
+      else try { localStorage.removeItem(TTS_VOICE_KEY); } catch (error) { /* dùng giọng tự động trong phiên hiện tại */ }
+      pickVoice();
+    } else if (t.matches('[data-task]')) {
       var n = route().n;
       lp(n).tasks[t.getAttribute('data-task')] = t.checked;
       save(STORE_KEY, P);
@@ -824,6 +947,7 @@
       applyPrefs();
     }
   });
+  window.addEventListener('pagehide', stopSpeech);
   document.getElementById('toolbar').addEventListener('change', function (e) {
     if (e.target.matches('[data-lesson-switch]')) location.hash = lessonURL(Number(e.target.value), route().tab);
   });

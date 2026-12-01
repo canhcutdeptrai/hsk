@@ -28,7 +28,7 @@ web/                    Giao diện và gói dữ liệu phục vụ ngoại tuy
 |---|---|
 | Sửa từ mới, ngữ pháp hoặc thêm bài | [Hướng dẫn biên tập](docs/CONTENT-GUIDE.md) |
 | Tra tên mục, tên trường và cú pháp Markdown | [Mô hình dữ liệu](docs/DATA-MODEL.md) |
-| Thêm skill từ GitHub hoặc dùng `$hsk-content` | [Quản lý skill](docs/SKILLS.md) |
+| Thêm skill hoặc dùng `$hsk-content`, `$hsk-pronunciation` | [Quản lý skill](docs/SKILLS.md) |
 
 Dùng `node scripts/build-data.mjs --check` để kiểm tra tệp Markdown và xác nhận gói dữ liệu đã cập nhật. Phần phát âm dựa trên [chính tả Hanyu Pinyin của The Open University](https://www.open.edu/openlearn/mod/oucontent/view.php?id=108700&section=1.3).
 
@@ -42,4 +42,4 @@ Dùng `node scripts/build-data.mjs --check` để kiểm tra tệp Markdown và 
 | `#/kien-thuc[/<chủ đề>]` | `thanh-mau` · `van-mau` · `thanh-dieu` · `meo-hoc` |
 | `#/lo-trinh` | Lộ trình và tiến độ |
 
-Tiến độ học lưu trong trình duyệt. Bài học có thể mở ngoại tuyến sau lần tải đầu tiên. Nút nghe dùng giọng Quan thoại của thiết bị qua Web Speech API. Giọng đọc ngoại tuyến tùy thuộc vào các giọng đã cài trên thiết bị.
+Tiến độ học lưu trong trình duyệt. Bài học có thể mở ngoại tuyến sau lần tải đầu tiên. Nút nghe dùng giọng Quan thoại của thiết bị qua Web Speech API; mở **Cài đặt giọng đọc** trong bài để chọn giọng `zh-CN` và nghe thử. Ưu tiên giọng ghi “trên máy” để phát ổn định khi ngoại tuyến.

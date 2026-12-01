@@ -1,5 +1,5 @@
 /* Học offline: ưu tiên mạng (luôn lấy bản mới sau mỗi lần deploy), mất mạng thì dùng bản đã lưu. */
-const CACHE = 'hsk1-v2';
+const CACHE = 'hsk1-v3';
 const SHELL = ['./', 'css/app.css', 'js/app.js', 'data/hsk1.js', 'icon.svg', 'icon-maskable.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {

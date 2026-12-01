@@ -1,6 +1,6 @@
 # Skill của dự án
 
-Codex đọc skill của HSK trong `.agents/skills/<tên-skill>/SKILL.md`. Mỗi skill có thư mục riêng để chứa hướng dẫn và các tệp đi kèm. Skill `$hsk-content` dùng để sửa bài học, từ mới, mẫu câu, lộ trình và mẹo học. [Tài liệu skill của Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+Codex đọc skill của HSK trong `.agents/skills/<tên-skill>/SKILL.md`. Mỗi skill có thư mục riêng để chứa hướng dẫn và các tệp đi kèm. Skill `$hsk-content` dùng để sửa bài học, từ mới, mẫu câu, lộ trình và mẹo học; `$hsk-pronunciation` dùng để kiểm tra pinyin, thanh điệu và lỗi phát âm của nút nghe. [Tài liệu skill của Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 ## Thêm một skill từ GitHub
 
