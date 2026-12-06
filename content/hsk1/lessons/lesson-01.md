@@ -122,6 +122,7 @@
 -
   - **title_vi**: Chào hỏi với tên hoặc cách xưng hô
   - **pattern**: Tên / cách xưng hô + ，你好 / 您好！
+  - **pattern_pinyin**: xìngmíng / chēnghu +, nǐ hǎo / nín hǎo!
   - **explanation_vi**: Dùng 你好 để chào thông thường. Dùng 您好 khi chào người lớn tuổi hoặc người mình muốn thể hiện sự kính trọng.
   - **examples**:
     | zh | pinyin | vi |
@@ -131,6 +132,7 @@
 -
   - **title_vi**: Cảm ơn và đáp lời
   - **pattern**: 谢谢！→ 不客气！
+  - **pattern_pinyin**: xièxie! → bú kèqi!
   - **explanation_vi**: Nói 谢谢 khi cảm ơn. Khi người khác cảm ơn, có thể đáp 不客气.
   - **examples**:
     | zh | pinyin | vi |
@@ -140,6 +142,7 @@
 -
   - **title_vi**: Chào tạm biệt
   - **pattern**: Tên / cách xưng hô + ，再见！
+  - **pattern_pinyin**: xìngmíng / chēnghu +, zàijiàn!
   - **explanation_vi**: Có thể nói 再见 riêng hoặc thêm cách xưng hô ở đầu câu.
   - **examples**:
     | zh | pinyin | vi |

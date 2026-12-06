@@ -13,15 +13,7 @@ Mở `http://localhost:4173`. Vercel chạy cùng lệnh build và phục vụ t
 
 ## Giọng đọc online
 
-Nút nghe ưu tiên Azure Speech qua `/api/tts`; audio MP3 được Vercel CDN cache theo nội dung và không được lưu trong Git. Cấu hình các biến môi trường sau trên Vercel:
-
-```text
-AZURE_SPEECH_KEY=<subscription key>
-AZURE_SPEECH_REGION=<region, ví dụ southeastasia>
-AZURE_SPEECH_VOICE=zh-CN-XiaoxiaoNeural  # không bắt buộc
-```
-
-Khi chạy bằng máy chủ tĩnh hoặc Azure chưa được cấu hình, ứng dụng tự chuyển sang giọng `zh-CN` của Web Speech API trên thiết bị.
+Nút nghe ưu tiên `node-edge-tts` qua `/api/tts`; không cần tài khoản, API key hoặc biến môi trường. Audio MP3 được Vercel CDN cache theo nội dung và không được lưu trong Git. Đây là thư viện độc lập dùng dịch vụ giọng đọc online của Microsoft Edge, không phải API có SLA; nếu dịch vụ tạm thời không khả dụng, ứng dụng tự chuyển sang giọng `zh-CN` của Web Speech API trên thiết bị.
 
 ## Cấu trúc
 
@@ -32,6 +24,9 @@ docs/                   Hướng dẫn biên tập, mô hình dữ liệu và sk
 .agents/skills/         Skill Codex riêng cho repo
 scripts/                Đọc, kiểm tra và build dữ liệu học
 web/                    Giao diện và gói dữ liệu phục vụ ngoại tuyến
+  js/core.mjs           Trạng thái, tiện ích và thành phần dùng chung
+  js/speech.mjs         Phát âm online và Web Speech dự phòng
+  js/app.mjs            Màn hình, router và điều phối sự kiện
 ```
 
 ## Quản lý nội dung và skill
@@ -42,7 +37,7 @@ web/                    Giao diện và gói dữ liệu phục vụ ngoại tuy
 | Tra tên mục, tên trường và cú pháp Markdown | [Mô hình dữ liệu](docs/DATA-MODEL.md) |
 | Thêm skill hoặc dùng `$hsk-content`, `$hsk-pronunciation` | [Quản lý skill](docs/SKILLS.md) |
 
-Dùng `node scripts/build-data.mjs --check` để kiểm tra tệp Markdown và xác nhận gói dữ liệu đã cập nhật. Phần phát âm dựa trên [chính tả Hanyu Pinyin của The Open University](https://www.open.edu/openlearn/mod/oucontent/view.php?id=108700&section=1.3).
+Dùng `npm run check` để kiểm tra cú pháp ứng dụng, tệp Markdown và xác nhận gói dữ liệu đã cập nhật. Phần phát âm dựa trên [chính tả Hanyu Pinyin của The Open University](https://www.open.edu/openlearn/mod/oucontent/view.php?id=108700&section=1.3).
 
 ## Đường dẫn
 

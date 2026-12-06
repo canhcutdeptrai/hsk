@@ -115,9 +115,11 @@
 
 -
   - **title_zh**: 动态助词“了（2）”
+  - **title_pinyin**: Dòngtài zhùcí “le” (2)
   - **title_vi**: Trợ từ động thái “了 (2)”
   - **explanation_vi**: 动态助词“了（2）”在动词后，表示动作行为已经发生或完成。否定时用“没”，不加“了”。Trợ từ động thái “了 (2)” đứng sau động từ để biểu thị hành động đã xảy ra hoặc đã hoàn thành. Khi phủ định dùng “没”, bỏ “了”.
   - **pattern**: V + 了 (+ O); phủ định: 没 + V
+  - **pattern_pinyin**: V + le (+ O); fǒudìng: méi + V
   - **review_hint**: Đặt 了 ngay sau động từ để nêu hành động đã xảy ra.
   - **review_example**:
     - **zh**: 我看了一个电影。
@@ -131,9 +133,11 @@
     | 我昨天没去商店买东西。 | "" | "" |
 -
   - **title_zh**: 离合词（1）
+  - **title_pinyin**: Líhécí (1)
   - **title_vi**: Từ li hợp (1)
   - **explanation_vi**: 本册中的“上课、下课、上班、下班、说话、读书、睡觉、看病、生病”等是一类特殊的动词结构，可分可合，合在一起时是词，中间加其他成分则变成短语，所以被称为离合词。离合词分离时，可插入的成分有限。Các từ như “上课”, “下课”, “上班”, “下班”, “说话”, “读书”, “睡觉”, “看病”, “生病”... trong quyển sách này là cấu trúc động từ đặc biệt, khi sử dụng có thể tách ra hoặc hợp lại. Khi hợp lại sẽ là từ, khi thêm các thành phần khác vào giữa thì trở thành cụm từ, do vậy được gọi là từ li hợp. Khi các từ li hợp tách ra, chỉ có một số thành phần có thể chèn vào giữa.
   - **pattern**: 合 (hợp) → 分 (tách): V + 了 + O
+  - **pattern_pinyin**: hé → fēn: V + le + O
   - **review_hint**: Với từ li hợp 睡觉, có thể chèn 了 và lượng từ vào giữa 睡 và 觉.
   - **review_example**:
     - **zh**: 我睡了一觉。
@@ -149,9 +153,11 @@
     | 说话 → 说了话；说了很多话 | "" | "" |
 -
   - **title_zh**: 范围副词“都”
+  - **title_pinyin**: Fànwéi fùcí “dōu”
   - **title_vi**: Phó từ chỉ phạm vi “都”
   - **explanation_vi**: 范围副词“都”表示全部、总括，总括的对象在“都”前。否定时，否定词在“都”后。Phó từ chỉ phạm vi “都” dùng để biểu thị toàn bộ, tất cả. Đối tượng được bao quát đứng trước “都”. Khi phủ định, từ phủ định đứng sau “都”.
   - **pattern**: S (số nhiều) + 都 (+ 不/没) + V
+  - **pattern_pinyin**: S (duōshù) + dōu (+ bù/méi) + V
   - **review_hint**: Đặt 都 trước động từ hoặc cụm động từ để chỉ toàn bộ nhóm.
   - **review_example**:
     - **zh**: 我们都会写了。

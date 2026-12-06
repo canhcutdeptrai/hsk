@@ -16,7 +16,7 @@
 | Thông tin | `lesson`, `title_zh`, `title_pinyin`, `title_vi`, `book_pages` | Menu, đầu bài và kế hoạch |
 | Mục tiêu, Khởi động | Mục tiêu song ngữ và hoạt động đầu bài | Kế hoạch |
 | Bài khoá | `id`, `scene_zh`, `scene_vi`, `dialogue`, `vocab`, `proper_nouns`, `tips`, `activities`, `listening` | Bài khoá, Từ mới, trắc nghiệm |
-| Ngữ pháp, Mẫu câu giao tiếp | `title_vi`, `title_zh`, `pattern`, `review_hint`, `review_example`, `examples` | Ngữ pháp, thẻ ôn |
+| Ngữ pháp, Mẫu câu giao tiếp | `title_vi`, `title_zh`, `title_pinyin`, `pattern`, `pattern_pinyin`, `review_hint`, `review_example`, `examples` | Ngữ pháp, thẻ ôn |
 | Luyện phát âm, Văn hoá, Bài tập | Nội dung luyện âm, văn hoá và bài tập trích từ bài | Ngữ pháp, Bài khoá, Luyện tập |
 | Ghi chú, Chữ Hán | Ghi chú và tư liệu biên tập | Nguồn Markdown |
 

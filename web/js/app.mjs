@@ -1,3 +1,10 @@
+import {
+  D, ICON, P, PASS, PREFS, QUIZ_SIZE, STORE_KEY, TABS,
+  badge, currentLesson, esc, fold, lessonStatus, lessonURL, lp, save,
+  shuffle, splitZhVi, vocabOf, weekStatus, zh
+} from './core.mjs';
+import { changeVoice, say, sayBtn, stopSpeech, ttsWarning } from './speech.mjs';
+
 /* Học HSK 1 — app một trang, không cần build.
    Đường dẫn (hash):  #/  ·  #/lo-trinh  ·  #/bai/<n>/<tab>  ·  #/kien-thuc[/<chủ đề>]  ·  #/tu-vung
    Dữ liệu: window.HSK1 (data/hsk1.js, sinh từ content/ bởi scripts/build-data.mjs).
@@ -5,309 +12,9 @@
 (function () {
   'use strict';
 
-  var D = window.HSK1;
   var app = document.getElementById('app');
   var nav = document.getElementById('nav');
   if (!D || !app) return;
-
-  var PASS = D.pass, QUIZ_SIZE = D.quizSize;
-  var TABS = [
-    ['tu-moi', 'Từ mới', 'cards'], ['ngu-phap', 'Ngữ pháp', 'grammar'], ['bai-khoa', 'Bài khoá', 'book'],
-    ['luyen-tap', 'Luyện tập', 'check'], ['lo-trinh', 'Kế hoạch', 'map'], ['meo', 'Mẹo học', 'bulb']
-  ];
-  var STATUS_LABEL = { pending: 'Chưa học', inprogress: 'Đang học', success: 'Hoàn thành' };
-
-  /* ── Tiện ích ── */
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-  function zh(s, cls) { return '<span lang="zh-Hans"' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(s) + '</span>'; }
-  function vocabOf(l) {
-    var out = [];
-    l.texts.forEach(function (t) { (t.vocab || []).forEach(function (v) { out.push(v); }); });
-    return out;
-  }
-  /* Sách in câu tiếng Trung rồi câu tiếng Việt trong cùng một đoạn ("…。Có thể…") — tách để hiển thị hai dòng. */
-  function splitZhVi(s) {
-    var m = String(s || '').match(/^([\s\S]*?[。！？）])\s*([A-Za-zÀ-ỹĐđ"“(][\s\S]*)$/);
-    return m && /[一-鿿]/.test(m[1]) ? { zh: m[1].trim(), vi: m[2].trim() } : { zh: '', vi: String(s || '') };
-  }
-  function shuffle(a) {
-    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
-    return a;
-  }
-  /* Bỏ dấu thanh / dấu tiếng Việt để gõ "ni hao", "cam on" vẫn tìm ra */
-  function fold(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
-  function store(key, fallback) {
-    try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; }
-  }
-  function save(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* không lưu được thì chỉ mất tiến độ */ }
-  }
-
-  function outline(paths) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
-  }
-  var ICON = {
-    cards: outline('<rect x="3" y="5" width="15" height="12" rx="2"/><path d="M7 20h12a2 2 0 0 0 2-2V9M7 9h7m-7 4h4"/>'),
-    grammar: outline('<path d="M4 6h16M4 12h12M4 18h8"/><path d="m17 17 2 2 3-4"/>'),
-    bulb: outline('<path d="M9 18h6m-5 4h4m-6-8a6 6 0 1 1 8 0l-1 2H9z"/>'),
-    search: outline('<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>'),
-    say: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
-    chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
-    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
-    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
-    map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>',
-    sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4"/><path d="M8 6v12"/><path d="M12 3v18"/><path d="M16 7v10"/><path d="M20 10v4"/></svg>',
-    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 0 2 2h13"/><path d="M9 8h6"/></svg>'
-  };
-
-  /* ── Tiến độ ── */
-  var STORE_KEY = 'hsk1-progress-v1';
-  var P = store(STORE_KEY, {});
-  P.lessons = P.lessons || {};
-  function currentLesson() {
-    return D.lessons[P.lastLesson - 1] || D.lessons.find(function (l) { return lessonStatus(l.lesson) !== 'success'; }) || D.lessons[0];
-  }
-  function lessonURL(n, tab) { return '#/bai/' + n + '/' + (tab || 'tu-moi'); }
-  function lp(n) { return (P.lessons[n] = P.lessons[n] || { tasks: {}, best: null }); }
-  function lessonStatus(n) {
-    var s = P.lessons[n];
-    if (!s) return 'pending';
-    if (D.tasks.every(function (t) { return s.tasks && s.tasks[t.id]; })) return 'success';
-    var any = Object.keys(s.tasks || {}).some(function (k) { return s.tasks[k]; }) || s.best != null;
-    return any ? 'inprogress' : 'pending';
-  }
-  function weekStatus(w) {
-    if (!w.lessons.length) {
-      return D.lessons.every(function (l) { return lessonStatus(l.lesson) === 'success'; }) ? 'inprogress' : 'pending';
-    }
-    var st = w.lessons.map(lessonStatus);
-    if (st.every(function (s) { return s === 'success'; })) return 'success';
-    return st.some(function (s) { return s !== 'pending'; }) ? 'inprogress' : 'pending';
-  }
-  function badge(status) { return '<span class="badge ' + status + '">' + STATUS_LABEL[status] + '</span>'; }
-
-  var PREFS = store('hsk1-prefs', { py: true, vi: true });
-
-  /* ── Phát âm (Azure Speech qua CDN, Web Speech API làm dự phòng) ── */
-  var TTS_VOICE_KEY = 'hsk1-tts-voice';
-  var hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  var zhVoice = null, voicesLoaded = false, speechRun = 0, speechButton = null;
-  var speechStartTimer = 0, speechFailTimer = 0, speechProblem = '', onlineAudio = null;
-  var onlineTTSDisabled = false;
-
-  function chineseVoices() {
-    if (!hasTTS) return [];
-    return (window.speechSynthesis.getVoices() || []).filter(function (voice) {
-      return /^(zh|cmn)(?:[-_]|$)/i.test(voice.lang);
-    }).sort(function (a, b) {
-      function score(v) {
-        return (/^zh[-_](CN|Hans)/i.test(v.lang) ? 100 : 0) + (v.localService ? 10 : 0) + (v.default ? 1 : 0);
-      }
-      return score(b) - score(a) || a.name.localeCompare(b.name);
-    });
-  }
-  function preferredVoiceURI() { return store(TTS_VOICE_KEY, ''); }
-  function voiceOptions() {
-    var selected = preferredVoiceURI();
-    var options = '<option value=""' + (selected ? '' : ' selected') + '>Tự động · Quan thoại zh-CN</option>';
-    chineseVoices().forEach(function (voice) {
-      options += '<option value="' + esc(voice.voiceURI) + '"' + (voice.voiceURI === selected ? ' selected' : '') + '>' +
-        esc(voice.name + ' · ' + voice.lang + (voice.localService ? ' · trên máy' : '')) + '</option>';
-    });
-    return options;
-  }
-  function speechWarningText() {
-    if (speechProblem) return speechProblem;
-    if (onlineTTSDisabled && !hasTTS) return 'Dịch vụ đọc online chưa khả dụng và trình duyệt này không hỗ trợ giọng đọc dự phòng.';
-    if (voicesLoaded && !zhVoice) return 'Chưa tìm thấy giọng tiếng Trung đã cài. Trình duyệt vẫn sẽ thử giọng zh-CN mặc định; nếu chưa nghe được, hãy cài giọng Quan thoại trong cài đặt ngôn ngữ hoặc trợ năng của máy.';
-    return '';
-  }
-  function ttsNeedsHelp() {
-    return !!speechProblem || (onlineTTSDisabled && (!hasTTS || (voicesLoaded && !zhVoice)));
-  }
-  function updateSpeechUI() {
-    var help = ttsNeedsHelp();
-    document.querySelectorAll('[data-tts-warning]').forEach(function (el) {
-      el.hidden = !help;
-      var detail = el.querySelector('[data-tts-message]');
-      if (detail) detail.textContent = speechWarningText();
-    });
-    document.querySelectorAll('[data-tts-voice]').forEach(function (select) {
-      select.innerHTML = voiceOptions();
-    });
-  }
-  function pickVoice() {
-    if (!hasTTS) return;
-    var voices = window.speechSynthesis.getVoices() || [];
-    voicesLoaded = voices.length > 0;
-    var preferred = preferredVoiceURI();
-    var candidates = chineseVoices();
-    zhVoice = candidates.find(function (voice) { return voice.voiceURI === preferred; }) || candidates[0] || null;
-    updateSpeechUI();
-  }
-  function clearSpeechTimers() {
-    window.clearTimeout(speechStartTimer);
-    window.clearTimeout(speechFailTimer);
-  }
-  function finishSpeech(run) {
-    if (run !== speechRun) return;
-    clearSpeechTimers();
-    onlineAudio = null;
-    if (speechButton) speechButton.classList.remove('speaking');
-    speechButton = null;
-  }
-  function stopSpeech() {
-    speechRun++;
-    clearSpeechTimers();
-    if (onlineAudio) {
-      onlineAudio.pause();
-      onlineAudio.removeAttribute('src');
-      onlineAudio.load();
-      onlineAudio = null;
-    }
-    if (hasTTS) window.speechSynthesis.cancel();
-    document.querySelectorAll('.speaking').forEach(function (el) { el.classList.remove('speaking'); });
-    speechButton = null;
-  }
-  function speechParts(text) {
-    var source = String(text || '').replace(/\s+/g, ' ').trim();
-    if (!source) return [];
-    var sentences = source.match(/[^。！？!?；;]+[。！？!?；;]?/g) || [source];
-    var parts = [], current = '';
-    sentences.forEach(function (sentence) {
-      if (current && current.length + sentence.length > 72) { parts.push(current); current = ''; }
-      current += sentence;
-    });
-    if (current) parts.push(current);
-    return parts;
-  }
-  function speakWithBrowser(parts, rate, run) {
-    if (!hasTTS) {
-      speechProblem = 'Dịch vụ đọc online chưa khả dụng và trình duyệt này không hỗ trợ giọng đọc dự phòng.';
-      finishSpeech(run);
-      showSpeechWarning(speechProblem);
-      return;
-    }
-    var index = 0;
-    function next() {
-      if (run !== speechRun) return;
-      if (index >= parts.length) { finishSpeech(run); return; }
-      var started = false;
-      var utterance = new window.SpeechSynthesisUtterance(parts[index++]);
-      utterance.lang = 'zh-CN';
-      if (zhVoice) utterance.voice = zhVoice;
-      utterance.rate = rate || 0.78;
-      utterance.pitch = 1;
-      utterance.volume = 1;
-      utterance.onstart = function () {
-        if (run !== speechRun) return;
-        started = true;
-        clearSpeechTimers();
-      };
-      utterance.onend = function () {
-        if (run !== speechRun) return;
-        clearSpeechTimers();
-        window.setTimeout(next, 45);
-      };
-      utterance.onerror = function (event) {
-        if (run !== speechRun || event.error === 'canceled' || event.error === 'interrupted') return;
-        speechProblem = 'Không thể phát giọng Quan thoại (' + (event.error || 'lỗi không xác định') + '). Hãy chọn giọng khác bên dưới hoặc cài thêm giọng tiếng Trung trên thiết bị.';
-        finishSpeech(run);
-        showSpeechWarning(speechProblem);
-      };
-      window.speechSynthesis.speak(utterance);
-      window.speechSynthesis.resume();
-      speechStartTimer = window.setTimeout(function () {
-        if (run === speechRun && !started) window.speechSynthesis.resume();
-      }, 350);
-      speechFailTimer = window.setTimeout(function () {
-        if (run !== speechRun || started || !window.speechSynthesis.pending) return;
-        speechProblem = 'Trình duyệt chưa khởi động được giọng đọc. Hãy chọn một giọng Quan thoại khác, bấm “Nghe thử”, hoặc tải lại trang.';
-        stopSpeech();
-        showSpeechWarning(speechProblem);
-      }, 4000);
-    }
-
-    /* Safari/iOS có thể im lặng nếu speak() chạy cùng nhịp với cancel(). */
-    window.setTimeout(next, 80);
-  }
-  function speakOnline(text, rate, run) {
-    var failed = false;
-    var src = '/api/tts?text=' + encodeURIComponent(text) + '&rate=' + encodeURIComponent(rate || 0.8);
-    onlineAudio = new Audio(src);
-    onlineAudio.preload = 'auto';
-    onlineAudio.onplaying = function () {
-      if (run === speechRun) clearSpeechTimers();
-    };
-    onlineAudio.onended = function () { finishSpeech(run); };
-    function fallback() {
-      if (failed || run !== speechRun) return;
-      failed = true;
-      clearSpeechTimers();
-      if (onlineAudio) {
-        onlineAudio.pause();
-        onlineAudio.removeAttribute('src');
-        onlineAudio = null;
-      }
-      onlineTTSDisabled = true;
-      speakWithBrowser(speechParts(text), rate, run);
-    }
-    onlineAudio.onerror = fallback;
-    speechFailTimer = window.setTimeout(fallback, 16000);
-    var started = onlineAudio.play();
-    if (started && started.catch) started.catch(fallback);
-  }
-  function say(text, rate, button) {
-    if (!text) return;
-    var run = ++speechRun;
-    clearSpeechTimers();
-    if (onlineAudio) {
-      onlineAudio.pause();
-      onlineAudio = null;
-    }
-    if (hasTTS) window.speechSynthesis.cancel();
-    document.querySelectorAll('.speaking').forEach(function (el) { el.classList.remove('speaking'); });
-    speechButton = button || null;
-    if (speechButton) speechButton.classList.add('speaking');
-    speechProblem = '';
-    updateSpeechUI();
-    if (!onlineTTSDisabled && location.protocol !== 'file:') speakOnline(text, rate, run);
-    else speakWithBrowser(speechParts(text), rate, run);
-  }
-  function showSpeechWarning(detail) {
-    if (detail) speechProblem = detail;
-    var area = app.querySelector('#word-dialog[open] #word-dialog-content') || app;
-    var message = area.querySelector('[data-tts-warning]');
-    if (!message) {
-      area.insertAdjacentHTML('afterbegin', ttsWarning());
-      message = area.querySelector('[data-tts-warning]');
-    }
-    updateSpeechUI();
-    message.hidden = false;
-  }
-  function sayBtn(text, label) {
-    label = label || 'Nghe phát âm';
-    return '<button type="button" class="say" title="' + esc(label) + '" aria-label="' + esc(label) + '" data-say="' + esc(text) + '">' + ICON.say + '</button>';
-  }
-  function ttsWarning() {
-    return '<div class="notice warning" role="status" data-tts-warning' + (ttsNeedsHelp() ? '' : ' hidden') + '><strong>Chưa phát được tiếng Trung</strong>' +
-      '<span data-tts-message>' + esc(speechWarningText()) + '</span></div>' +
-      (hasTTS ? '<details class="fold voice-settings"><summary>Cài đặt giọng đọc</summary><div class="voice-tools">' +
-        '<label>Giọng Quan thoại<select data-tts-voice>' + voiceOptions() + '</select></label>' +
-        '<button type="button" class="btn light sm" data-test-voice>' + ICON.say + 'Nghe thử</button></div>' +
-        '<p class="small muted">Ứng dụng ưu tiên giọng Quan thoại online có cache. Giọng zh-CN trên thiết bị được dùng khi mất mạng hoặc dịch vụ online chưa được cấu hình.</p></details>' : '');
-  }
-  if (hasTTS) {
-    pickVoice();
-    if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', pickVoice);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && window.speechSynthesis.paused) window.speechSynthesis.resume();
-    });
-  }
 
   /* ── Khối dùng chung ── */
   function example(x, lesson) {
@@ -317,12 +24,15 @@
       '</div>' + sayBtn(x.zh) + '</div>';
   }
   function note(n) { return '<div class="note"><b>' + esc(n.title) + '</b><p>' + esc(n.body) + '</p></div>'; }
+  function progressBar(done, total, label) {
+    return '<progress class="progress" max="' + total + '" value="' + done + '" aria-label="' + esc(label) + '">' + done + '/' + total + '</progress>';
+  }
   function lessonRow(n, current) {
     var l = D.lessons[n - 1], st = lessonStatus(n);
     return '<li><a class="lesson-link" href="#/bai/' + n + '">' +
       '<span class="lesson-no ' + st + (current ? ' current' : '') + '">' + (st === 'success' ? ICON.check : n) + '</span>' +
       '<span class="row-main"><span class="zh-md" lang="zh-Hans">' + esc(l.title_zh) + '</span>' +
-      '<span class="small muted" style="display:block">Bài ' + n + ' · ' + esc(l.title_vi) + (current ? ' · đang xem' : '') + '</span></span>' +
+      '<span class="small muted lesson-row-meta">Bài ' + n + ' · ' + esc(l.title_vi) + (current ? ' · đang xem' : '') + '</span></span>' +
       ICON.chev + '</a></li>';
   }
   function weekSessions(w) {
@@ -332,7 +42,7 @@
       }));
     var items = sessions.map(function (text) { return '<li><span>' + esc(text) + '</span></li>'; }).join('');
     return '<details class="fold"><summary>Lịch ' + sessions.length + ' buổi của tuần (mỗi buổi khoảng ' + D.minutesPerSession + ' phút)</summary>' +
-      '<ol class="numbered">' + items + '</ol><p class="small muted" style="margin:10px 0 4px">' + esc(w.review) + '</p></details>';
+      '<ol class="numbered">' + items + '</ol><p class="small muted week-review">' + esc(w.review) + '</p></details>';
   }
 
   /* ═════════ LỘ TRÌNH ═════════ */
@@ -344,7 +54,7 @@
     var weeks = D.weeks.map(function (w) {
       var body = w.lessons.length
         ? '<ul class="rows">' + w.lessons.map(function (n) { return lessonRow(n); }).join('') + '</ul><div class="divider"></div>' + weekSessions(w)
-        : '<p class="small muted" style="margin-bottom:12px">' + esc(w.review) + ' · Cả ' + total + ' bài</p>' +
+        : '<p class="small muted week-summary">' + esc(w.review) + ' · Cả ' + total + ' bài</p>' +
           '<div class="stack"><a class="btn light block" href="#/bai/1/luyen-tap">Làm lại Luyện tập từ Bài 1</a>' +
           '<a class="btn light block" href="#/tu-vung">Ôn sổ từ vựng ' + D.words.length + ' từ</a></div>';
       return '<section class="card"><div class="card-head"><div><div class="eyebrow">Tuần ' + w.week + '/' + D.weeks.length + '</div>' +
@@ -355,9 +65,9 @@
     return '<div class="stack-lg">' +
       '<div><h1 class="page-title">Lộ trình ' + D.weeks.length + ' tuần</h1>' +
       '<p class="page-sub">' + total + ' bài học theo giáo trình New HSK 1 (新HSK教程 1).</p></div>' +
-      '<section class="card stack"><div class="card-head" style="margin:0"><div><h2 class="section-title">' + done + '/' + total + ' bài hoàn thành</h2>' +
+      '<section class="card stack"><div class="card-head card-head--flush"><div><h2 class="section-title">' + done + '/' + total + ' bài hoàn thành</h2>' +
         '<p class="card-sub">Tiến độ lưu trên trình duyệt này</p></div></div>' +
-        '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + (done / total * 100) + '%"></i></div>' +
+        progressBar(done, total, 'Số bài hoàn thành') +
         (next
           ? '<a class="btn block" href="#/bai/' + next.lesson + '">' + (started ? 'Học tiếp' : 'Bắt đầu') + ' Bài ' + next.lesson + ' · ' + zh(next.title_zh) + ICON.next + '</a>'
           : '<a class="btn block" href="#/bai/1/luyen-tap">Tổng ôn' + ICON.next + '</a>') +
@@ -408,7 +118,7 @@
     }).join('');
     var objectives = (L.objectives || []).map(function (o) {
       var p = splitZhVi(o);
-      return '<div class="note"><p style="color:inherit;margin:0">' + esc(p.vi) + '</p>' + (p.zh ? '<p class="small" lang="zh-Hans">' + esc(p.zh) + '</p>' : '') + '</div>';
+      return '<div class="note"><p class="objective-copy">' + esc(p.vi) + '</p>' + (p.zh ? '<p class="small" lang="zh-Hans">' + esc(p.zh) + '</p>' : '') + '</div>';
     }).join('');
     var wu = L.warmup, warmup = '';
     if (wu) {
@@ -455,22 +165,22 @@
           '<div class="vi" data-vi>' + esc(d.vi) + '</div></div>' + sayBtn(d.zh, 'Nghe câu này') + '</div>';
       }).join('');
       var nouns = (t.proper_nouns || []).length
-        ? '<p class="small muted" style="margin-top:12px">Danh từ riêng: ' + t.proper_nouns.map(function (p) {
+        ? '<p class="small muted proper-nouns">Danh từ riêng: ' + t.proper_nouns.map(function (p) {
             return zh(p.hanzi) + ' (' + esc(p.pinyin) + ') — ' + esc(p.vi);
           }).join(' · ') + '</p>' : '';
       var tips = (t.tips || []).map(function (tip) {
-        return '<div class="notice" style="margin-top:12px"><strong>Tiểu Ngữ giúp sức</strong>' +
+        return '<div class="notice lesson-tip"><strong>Tiểu Ngữ giúp sức</strong>' +
           esc(String(tip).replace(/^小语助力\s*\(Tiểu Ngữ giúp sức\)\s*[—:-]\s*/, '')) + '</div>';
       }).join('');
       var extras = '';
       if ((t.activities || []).length || (t.listening || []).length) {
-        extras = '<details class="fold" style="margin-top:8px"><summary>Hoạt động trong sách</summary><div class="stack" style="padding-bottom:8px">' +
+        extras = '<details class="fold lesson-activities"><summary>Hoạt động trong sách</summary><div class="stack activity-list">' +
           (t.activities || []).map(function (a) {
             var p = splitZhVi(a);
             return '<div class="small">' + esc(p.vi) + (p.zh ? '<div class="muted" lang="zh-Hans">' + esc(p.zh) + '</div>' : '') + '</div>';
           }).join('') +
           (t.listening || []).map(function (q, i) {
-            return '<div><div class="label" style="margin-top:4px">Nghe hiểu ' + (i + 1) + '</div><div class="example"><div class="t">' + zh(q.q_zh, 'zh-md') +
+            return '<div><div class="label listening-label">Nghe hiểu ' + (i + 1) + '</div><div class="example"><div class="t">' + zh(q.q_zh, 'zh-md') +
               '<div class="py" data-py>' + esc(q.q_pinyin) + '</div></div>' + sayBtn(q.q_zh) + '</div>' +
               '<ul class="small">' + (q.options || []).map(function (o) { return '<li lang="zh-Hans">' + esc(o) + '</li>'; }).join('') + '</ul></div>';
           }).join('') + '</div></details>';
@@ -613,15 +323,27 @@
   /* 3. Ngữ pháp */
   var grammarCards = [], grammarIndex = 0, grammarOpen = false;
 
+  function grammarTitle(item, focusable) {
+    return '<div class="grammar-title"><h3' + (focusable ? ' tabindex="-1"' : '') + '>' + esc(item.title_vi) + '</h3>' +
+      (item.title_zh ? '<p class="card-sub grammar-title-zh" lang="zh-Hans">' + esc(item.title_zh) + '</p>' : '') +
+      (item.title_pinyin ? '<p class="grammar-title-pinyin">' + esc(item.title_pinyin) + '</p>' : '') + '</div>';
+  }
+
+  function grammarPattern(item) {
+    if (!item.pattern) return '';
+    return '<div class="pattern"><span class="pattern-text">' + esc(item.pattern) + '</span>' +
+      (item.pattern_pinyin ? '<span class="pattern-pinyin">' + esc(item.pattern_pinyin) + '</span>' : '') + '</div>';
+  }
+
   function flashcard() {
     var card = grammarCards[grammarIndex];
     return '<div class="card-head"><div><p class="eyebrow">Thẻ ' + (grammarIndex + 1) + ' / ' + grammarCards.length + '</p>' +
-      '<h3 tabindex="-1">' + esc(card.title_vi) + '</h3></div></div>' +
+      grammarTitle(card, true) + '</div></div>' +
       '<div class="recall-prompt"><p>' + (card.prompt ? 'Nói câu này bằng tiếng Trung' : 'Nhớ lại công thức của mẫu câu này') + '</p>' +
       (card.prompt ? '<strong>' + esc(card.prompt.vi) + '</strong>' : '') + '</div>' +
       '<button type="button" class="btn" data-reveal aria-controls="flash-answer" aria-expanded="false">Hiện đáp án</button>' +
       '<div id="flash-answer" class="flash-answer" hidden>' +
-      (card.pattern ? '<div class="pattern">' + esc(card.pattern) + '</div>' : '') +
+      grammarPattern(card) +
       (card.prompt ? example(card.prompt) : '<p>' + esc(card.explanation_vi) + '</p>') + '</div>' +
       '<div class="flash-actions"><button type="button" class="btn light" data-flip="-1"' + (grammarIndex === 0 ? ' disabled' : '') + '>Thẻ trước</button>' +
       '<button type="button" class="btn light" data-flip="1"' + (grammarIndex === grammarCards.length - 1 ? ' disabled' : '') + '>Thẻ tiếp' + ICON.next + '</button></div>';
@@ -652,8 +374,8 @@
         moreExamples.map(function (x) { return example(x); }).join('') +
         (g.table_note ? '<p class="small muted">' + esc(g.table_note) + '</p>' : '') + practice;
       return '<article class="card pattern-card"><div class="pattern-heading"><span class="pattern-number" aria-hidden="true">' + (i + 1) + '</span>' +
-        '<div><h3>' + esc(g.title_vi) + '</h3>' + (g.title_zh ? '<p class="card-sub" lang="zh-Hans">' + esc(g.title_zh) + '</p>' : '') + '</div></div>' +
-        (g.pattern ? '<div class="pattern">' + esc(g.pattern) + '</div>' : '') +
+        grammarTitle(g, false) + '</div>' +
+        grammarPattern(g) +
         (g.review_hint || expl.vi ? '<p class="pattern-explanation">' + esc(g.review_hint || expl.vi) + '</p>' : '') +
         (leadExample ? example(leadExample) : '') +
         (details ? '<details class="fold"><summary>Ví dụ và ghi chú' + (moreExamples.length ? ' (' + moreExamples.length + ' ví dụ)' : '') + '</summary><div class="stack">' + details + '</div></details>' : '') +
@@ -761,7 +483,6 @@
       ? 'Đã đánh dấu bước Luyện tập của Bài ' + N + '. Chuyển sang bài tiếp theo hoặc làm đề khác để ôn thêm.'
       : 'Cần từ ' + PASS + ' câu đúng. Ôn lại tab Từ mới (bấm loa để nghe) rồi chọn "Làm đề khác".');
     res.hidden = false;
-    res.style.marginBottom = '8px';
     res.scrollIntoView({ block: 'center' });
   }
   function refreshBadge(N) {
@@ -780,10 +501,10 @@
     var T = D.tips.find(function (entry) { return entry.lesson === L.lesson; });
     if (!T) return '<p class="card">Bài này chưa có mẹo học.</p>';
     return '<section class="card"><h2>Mẹo cho Bài ' + L.lesson + '</h2><p class="card-sub">Điểm dễ sai về phát âm, ngữ pháp và cách dùng từ của bài này</p>' +
-        '<div style="margin-top:8px">' + T.notes.map(note).join('') + T.examples.map(function (e) { return example(e); }).join('') + '</div></section>' +
+        '<div class="section-body">' + T.notes.map(note).join('') + T.examples.map(function (e) { return example(e); }).join('') + '</div></section>' +
       '<section class="card"><h2>Mở rộng — dùng ngay ngoài thực tế</h2>' +
         '<p class="card-sub">Từ và mẫu câu ngoài HSK 1 (khoảng HSK 2–4), cùng chủ đề với bài — không nằm trong đề thi HSK 1</p>' +
-        '<div style="margin-top:8px">' + T.extension.map(function (e) { return example(e); }).join('') + '</div></section>' +
+        '<div class="section-body">' + T.extension.map(function (e) { return example(e); }).join('') + '</div></section>' +
       '<div class="notice"><strong>Nền tảng phiên âm</strong>Chưa chắc cách đọc? Xem <a href="#/kien-thuc">Kiến thức cơ bản</a>: Thanh mẫu, Vận mẫu, Thanh điệu và biến điệu.</div>';
   }
 
@@ -800,7 +521,7 @@
       '<section class="card"><ul class="rows">' + D.knowledge.map(function (t) {
         var m = TOPIC_META[t.slug];
         return '<li><a class="topic-link" href="#/kien-thuc/' + t.slug + '"><span class="topic-icon" aria-hidden="true">' + m[0] + '</span>' +
-          '<span class="row-main"><b style="font-weight:600">' + esc(m[1]) + '</b><span class="small muted" style="display:block">' + esc(m[2]) + '</span></span>' + ICON.chev + '</a></li>';
+          '<span class="row-main"><b class="topic-title">' + esc(m[1]) + '</b><span class="small muted topic-summary">' + esc(m[2]) + '</span></span>' + ICON.chev + '</a></li>';
       }).join('') + '</ul></section></div>';
   }
   function soundTable(t) {
@@ -808,7 +529,7 @@
     t.rows.forEach(function (r) {
       if (r.nhom && r.nhom !== group) { group = r.nhom; html += '<li class="group-title">' + esc(group) + '</li>'; }
       var tone = r.ten
-        ? '<b style="font-weight:600">' + esc(r.ten) + '</b> <span class="small muted">· ký hiệu ' + esc(r.kyhieu) + ' · cao độ ' + esc(r.caodo) + '</span><br>'
+        ? '<b class="tone-name">' + esc(r.ten) + '</b> <span class="small muted">· ký hiệu ' + esc(r.kyhieu) + ' · cao độ ' + esc(r.caodo) + '</span><br>'
         : '';
       html += '<li class="sound"><span class="am">' + esc(r.am || String(r.kyhieu).split(' ')[0]) + '</span>' +
         '<div class="row-main"><div class="how">' + tone + esc(r.cach) + '</div>' +
@@ -828,7 +549,7 @@
       (t.table ? soundTable(t.table) : '') +
       t.sections.map(function (s) {
         return '<section class="card"><h2>' + esc(s.title) + '</h2>' + (s.subtitle ? '<p class="card-sub">' + esc(s.subtitle) + '</p>' : '') +
-          '<div style="margin-top:8px">' + sectionItems(s.items) + '</div></section>';
+          '<div class="section-body">' + sectionItems(s.items) + '</div></section>';
       }).join('');
     if (slug === 'meo-hoc') {
       body += D.tips.map(function (T) {
@@ -836,7 +557,7 @@
           T.notes.map(note).join('') + T.examples.map(function (e) { return example(e); }).join('') +
           (T.extension.length ? '<div class="divider"></div><div class="label">Mở rộng — ngoài HSK 1, cùng chủ đề</div>' +
             T.extension.map(function (e) { return example(e); }).join('') : '') +
-          '<a class="btn light sm" style="margin-top:8px" href="#/bai/' + T.lesson + '">Mở Bài ' + T.lesson + '</a></details>';
+          '<a class="btn light sm detail-cta" href="#/bai/' + T.lesson + '">Mở Bài ' + T.lesson + '</a></details>';
       }).join('');
     }
     return '<a class="back" href="#/kien-thuc">' + ICON.back + 'Kiến thức cơ bản</a>' +
@@ -915,7 +636,7 @@
     var total = D.lessons.length;
     var done = D.lessons.filter(function (l) { return lessonStatus(l.lesson) === 'success'; }).length;
     document.getElementById('side-progress').innerHTML = '<p><span>Tiến độ</span><strong>' + done + '/' + total + ' bài</strong></p>' +
-      '<div class="progress" role="progressbar" aria-label="Số bài hoàn thành" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + (done / total * 100) + '%"></i></div>';
+      progressBar(done, total, 'Số bài hoàn thành');
   }
 
   function render(keepScroll) {
@@ -979,11 +700,7 @@
   app.addEventListener('change', function (e) {
     var t = e.target;
     if (t.matches('[data-tts-voice]')) {
-      stopSpeech();
-      speechProblem = '';
-      if (t.value) save(TTS_VOICE_KEY, t.value);
-      else try { localStorage.removeItem(TTS_VOICE_KEY); } catch (error) { /* dùng giọng tự động trong phiên hiện tại */ }
-      pickVoice();
+      changeVoice(t.value);
     } else if (t.matches('[data-task]')) {
       var n = route().n;
       lp(n).tasks[t.getAttribute('data-task')] = t.checked;

@@ -132,10 +132,12 @@
 
 -
   - **title_zh**: 方位词
+  - **title_pinyin**: Fāngwèicí
   - **title_vi**: Phương vị từ
   - **explanation_zh**: 本册学习的表达方向、位置的方位词有：上、下、里、外、前、后、外边。
   - **explanation_vi**: Các phương vị từ dùng để diễn đạt phương hướng và vị trí được giới thiệu trong quyển sách này gồm có: 上, 下, 里, 外, 前, 后 và 外边.
   - **pattern**: N + 上/下/里/外/前/后/外边
+  - **pattern_pinyin**: N + shàng/xià/lǐ/wài/qián/hòu/wàibian
   - **review_hint**: Đặt từ chỉ hướng hoặc vị trí sau danh từ. 房间里 nghĩa là trong phòng.
   - **review_example**:
     - **zh**: 房间里有一只小猫。
@@ -149,10 +151,12 @@
     | 小雪的手机在桌子上呢。 | "" | "" |
 -
   - **title_zh**: 介词“在”
+  - **title_pinyin**: Jiècí “zài”
   - **title_vi**: Giới từ “在”
   - **explanation_zh**: 介词“在”和表示位置、处所的词语组合，在动词前，表示在什么位置、处所做什么。
   - **explanation_vi**: Cấu trúc được kết hợp bởi giới từ “在” và từ ngữ chỉ vị trí, nơi chốn thường đứng trước động từ, biểu thị vị trí, nơi chốn diễn ra hành động.
   - **pattern**: S + 在 + nơi chốn + V (+O)
+  - **pattern_pinyin**: S + zài + chùsuǒ + V (+O)
   - **review_hint**: Đặt 在 cùng nơi chốn trước động từ để nói hành động xảy ra ở đâu.
   - **review_example**:
     - **zh**: 我在学校吃午饭。
@@ -166,10 +170,12 @@
     | 你在哪儿买菜？ | "" | "" |
 -
   - **title_zh**: 能愿动词“能”
+  - **title_pinyin**: Néngyuàn dòngcí “néng”
   - **title_vi**: Động từ năng nguyện “能”
   - **explanation_zh**: 能愿动词“能”位于动词前，表示有能力、有条件或可能做某事。
   - **explanation_vi**: Động từ năng nguyện “能” đứng trước động từ, biểu thị có năng lực, điều kiện hoặc khả năng làm một việc gì đó.
   - **pattern**: S + 能 / 不能 + V
+  - **pattern_pinyin**: S + néng / bù néng + V
   - **review_hint**: Đặt 能 trước động từ để hỏi hoặc nói về khả năng trong tình huống cụ thể.
   - **review_example**:
     - **zh**: 你下午两点能到吗？

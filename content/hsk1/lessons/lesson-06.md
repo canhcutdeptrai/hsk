@@ -135,10 +135,12 @@
 
 -
   - **title_zh**: 能愿动词“想”
+  - **title_pinyin**: Néngyuàn dòngcí “xiǎng”
   - **title_vi**: Động từ năng nguyện “想”
   - **explanation_zh**: 能愿动词“想”用在动词前，表示希望、打算。
   - **explanation_vi**: Động từ năng nguyện “想” đặt trước động từ, dùng để biểu thị mong muốn hoặc dự định.
   - **pattern**: S + 想 / 不想 + V
+  - **pattern_pinyin**: S + xiǎng / bù xiǎng + V
   - **review_hint**: Đặt 想 trước hành động mình muốn làm. Dùng 不想 nếu không muốn.
   - **review_example**:
     - **zh**: 我想去超市。
@@ -151,10 +153,12 @@
     | 我哥哥不想休息。 | "" | "" |
 -
   - **title_zh**: 连动句（1）
+  - **title_pinyin**: Liándòng jù (1)
   - **title_vi**: Câu liên động (1)
   - **explanation_zh**: 连动句的谓语部分由两个或两个以上动词性短语构成。连动句有两种意义：（1）表示动作的目的；（2）表示动作的方式。
   - **explanation_vi**: Câu liên động là câu mà vị ngữ do hai hoặc nhiều hơn hai cụm động từ tạo nên. Câu liên động thường có hai ý nghĩa: (1) Chỉ mục đích của hành động; (2) Chỉ phương thức của hành động.
   - **pattern**: S + V1 (+O1) + V2 (+O2)
+  - **pattern_pinyin**: zhǔyǔ + dòngcí 1 (+ bīnyǔ 1) + dòngcí 2 (+ bīnyǔ 2)
   - **review_hint**: Xếp hai hành động theo thứ tự. 去超市 đứng trước 买东西, hành động nêu mục đích.
   - **review_example**:
     - **zh**: 我想去超市买东西。
@@ -169,10 +173,12 @@
     | 她坐出租车去超市。 | "" | (2) 表示动作的方式 Chỉ phương thức của hành động |
 -
   - **title_zh**: 疑问代词“怎么”
+  - **title_pinyin**: Yíwèn dàicí “zěnme”
   - **title_vi**: Đại từ nghi vấn “怎么”
   - **explanation_zh**: 疑问代词“怎么”用在动词前，询问方式。
   - **explanation_vi**: Đại từ nghi vấn “怎么” đặt trước động từ, để hỏi về phương thức thực hiện hành động.
   - **pattern**: S + 怎么 + V (+O)?
+  - **pattern_pinyin**: S + zěnme + V (+O)?
   - **review_hint**: Đặt 怎么 trước động từ để hỏi cách thực hiện hành động.
   - **review_example**:
     - **zh**: 我们怎么去？

@@ -1,6 +1,16 @@
 /* Học offline: ưu tiên mạng (luôn lấy bản mới sau mỗi lần deploy), mất mạng thì dùng bản đã lưu. */
-const CACHE = 'hsk1-v4';
-const SHELL = ['./', 'css/app.css', 'js/app.js', 'data/hsk1.js', 'icon.svg', 'icon-maskable.svg', 'manifest.webmanifest'];
+const CACHE = 'hsk1-v5';
+const SHELL = [
+  './',
+  'css/app.css',
+  'js/app.mjs',
+  'js/core.mjs',
+  'js/speech.mjs',
+  'data/hsk1.js',
+  'icon.svg',
+  'icon-maskable.svg',
+  'manifest.webmanifest'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

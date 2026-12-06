@@ -165,10 +165,12 @@
 -
   - **no**: 1
   - **title_zh**: 钱数的表达
+  - **title_pinyin**: Qiánshù de biǎodá
   - **title_vi**: Cách diễn đạt số tiền
   - **explanation_zh**: 中国的货币叫人民币。人民币的单位由大到小是“元、角、分”，口语中也分别说“块、毛、分”。表达顺序是：元/块→角/毛→分。
   - **explanation_vi**: Đơn vị tiền tệ của Trung Quốc được gọi là Nhân dân tệ (RMB). Các đơn vị của Nhân dân tệ xếp từ lớn đến nhỏ là “元”, “角” và “分”, trong văn nói lần lượt được gọi là “块”, “毛” và “分”. Trật tự diễn đạt là: 元/块 → 角/毛 → 分.
   - **pattern**: 元/块 → 角/毛 → 分
+  - **pattern_pinyin**: yuán/kuài → jiǎo/máo → fēn
   - **review_hint**: Nói đơn vị tiền lớn trước. 块 và 毛 là cách gọi thường dùng khi nói.
   - **review_example**:
     - **zh**: 两块五毛。
@@ -187,10 +189,12 @@
 -
   - **no**: 2
   - **title_zh**: 形容词谓语句
+  - **title_pinyin**: Xíngróngcí wèiyǔ jù
   - **title_vi**: Câu vị ngữ tính từ
   - **explanation_zh**: 形容词可以直接作谓语，前面可用程度副词或否定副词。
   - **explanation_vi**: Tính từ có thể trực tiếp làm vị ngữ, trước tính từ có thể thêm phó từ chỉ mức độ hoặc phó từ phủ định.
   - **pattern**: S + (phó từ mức độ / phó từ phủ định) + Adj
+  - **pattern_pinyin**: S + (chéngdù fùcí / fǒudìng fùcí) + xíngróngcí
   - **review_hint**: Tính từ có thể làm vị ngữ. 很 thường đứng ngay trước tính từ.
   - **review_example**:
     - **zh**: 这个杯子很便宜。
@@ -205,10 +209,12 @@
 -
   - **no**: 3
   - **title_zh**: 疑问代词“怎么样”
+  - **title_pinyin**: Yíwèn dàicí “zěnmeyàng”
   - **title_vi**: Đại từ nghi vấn “怎么样”
   - **explanation_zh**: 疑问代词“怎么样”用于征求意见、询问状况等。基本结构：……怎么样？
   - **explanation_vi**: Đại từ nghi vấn “怎么样” được dùng để hỏi ý kiến hoặc hỏi thăm về tình hình... Cấu trúc cơ bản: ……怎么样?
   - **pattern**: ……怎么样？
+  - **pattern_pinyin**: …zěnmeyàng?
   - **review_hint**: Đặt 怎么样 sau đối tượng muốn hỏi để xin nhận xét.
   - **review_example**:
     - **zh**: 这个杯子怎么样？

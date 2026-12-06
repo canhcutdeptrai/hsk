@@ -16,8 +16,19 @@ const appendix = read('appendix.md');
 
 // Trường của bài khoá / ngữ pháp đưa lên web. Ghi chú của người chép (notes, image_files, audio) chỉ nằm ở content/.
 const TEXT_KEYS = ['id', 'scene_zh', 'scene_vi', 'dialogue', 'vocab', 'proper_nouns', 'tips', 'activities', 'listening'];
-const GRAMMAR_KEYS = ['title_zh', 'title_vi', 'explanation_zh', 'explanation_vi', 'pattern', 'review_hint', 'review_example', 'examples', 'reference_tables', 'table_note', 'practice'];
+const GRAMMAR_KEYS = ['title_zh', 'title_pinyin', 'title_vi', 'explanation_zh', 'explanation_vi', 'pattern', 'pattern_pinyin', 'review_hint', 'review_example', 'examples', 'reference_tables', 'table_note', 'practice'];
 const pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k] != null).map(k => [k, o[k]]));
+const HAN = /[\u3400-\u9fff]/u;
+
+function grammarForWeb(item, source) {
+  if (!item.title_vi) throw new Error(`${source}: thiếu title_vi.`);
+  if (item.title_zh && !item.title_pinyin) throw new Error(`${source}: thiếu title_pinyin cho “${item.title_zh}”.`);
+  if (item.pattern && !item.pattern_pinyin) throw new Error(`${source}: thiếu pattern_pinyin cho “${item.pattern}”.`);
+  if (HAN.test(item.title_pinyin || '') || HAN.test(item.pattern_pinyin || '')) {
+    throw new Error(`${source}: trường pinyin không được chứa chữ Hán.`);
+  }
+  return pick(item, GRAMMAR_KEYS);
+}
 
 const lessonFiles = fs.readdirSync(path.join(SRC, 'lessons'))
   .filter(file => /^lesson-\d+\.md$/.test(file))
@@ -42,8 +53,8 @@ const lessons = lessonFiles.map((file, index) => {
       ...(t.vocab ? { vocab: t.vocab.map(withReadings) } : {}),
       ...(t.proper_nouns ? { proper_nouns: t.proper_nouns.map(withReadings) } : {}),
     })),
-    grammar: (d.grammar || []).map(g => pick(g, GRAMMAR_KEYS)),
-    reviewPatterns: (d.review_patterns || []).map(g => pick(g, GRAMMAR_KEYS)),
+    grammar: (d.grammar || []).map((g, i) => grammarForWeb(g, `${file}, Ngữ pháp ${i + 1}`)),
+    reviewPatterns: (d.review_patterns || []).map((g, i) => grammarForWeb(g, `${file}, Mẫu câu giao tiếp ${i + 1}`)),
     pronunciation: d.pronunciation || [],
     culture: d.culture || [],
     exercises: d.exercises || [],
