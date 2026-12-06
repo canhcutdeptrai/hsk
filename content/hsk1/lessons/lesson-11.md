@@ -168,8 +168,12 @@
   - **title_vi**: Câu hỏi chính phản
   - **explanation_zh**: 正反问格式是“×+不/没+×”，“×”是动词或形容词。动词正反问使用“不/没”，形容词正反问使用“不”。
   - **explanation_vi**: Cấu trúc của câu hỏi chính phản là “×+不/没+×”, “×” là động từ hoặc tính từ. Sử dụng “不/没” cho câu hỏi chính phản động từ và “不” cho câu hỏi chính phản tính từ.
-  - **pattern**: × + 不/没 + ×（× = động từ hoặc tính từ）
-  - **pattern_pinyin**: × + bù/méi + × (× = dòngcí hoặc xíngróngcí)
+  - **pattern**: Động từ / Tính từ + 不/没 + Động từ / Tính từ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 不 | bù | không |
+    | 没 | méi | không, chưa |
   - **review_hint**: Ghép dạng khẳng định và phủ định để hỏi. 是 đi với 不是 thành 是不是.
   - **review_example**:
     - **zh**: 它是不是在超市后边？
@@ -191,8 +195,14 @@
   - **title_vi**: Phó từ chỉ thời gian “在/正在”
   - **explanation_zh**: 时间副词“在/正在”位于动词前，表示动作正在进行或情况在继续。本课有两种形式：（1）在/正在+动词；（2）在/正在+动词+呢。此外，表达正在做的事情还有第三种形式：（3）动词+呢。否定回答时，使用副词“没（有）”。
   - **explanation_vi**: Phó từ chỉ thời gian “在/正在” đứng trước động từ để biểu thị hành động đang diễn ra hoặc tình huống đang tiếp diễn. Trong bài học này giới thiệu hai hình thức: (1) 在/正在 + động từ; (2) 在/正在 + động từ + 呢. Ngoài ra, để diễn đạt đang làm việc gì có thể sử dụng hình thức thứ ba: (3) động từ + 呢. Khi trả lời phủ định, sử dụng phó từ “没 (有)”.
-  - **pattern**: (1) 在/正在 + V; (2) 在/正在 + V + 呢; (3) V + 呢; phủ định: 没(有) + V
-  - **pattern_pinyin**: (1) zài/zhèngzài + V; (2) zài/zhèngzài + V + ne; (3) V + ne; fǒudìng: méi(yǒu) + V
+  - **pattern**: (1) 在/正在 + Động từ; (2) 在/正在 + Động từ + 呢; (3) Động từ + 呢; Phủ định: 没有 + Động từ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 在 | zài | đang |
+    | 正在 | zhèngzài | đang |
+    | 呢 | ne | đấy (nhấn mạnh diễn tiến) |
+    | 没有 | méiyǒu | không, chưa |
   - **review_hint**: Đặt 正在 trước động từ để nói hành động đang diễn ra. Có thể thêm 呢 ở cuối.
   - **review_example**:
     - **zh**: 我正在读书呢。
@@ -214,8 +224,11 @@
   - **title_vi**: Động từ năng nguyện “要”
   - **explanation_zh**: 能愿动词“要”在动词前，表示想做、打算做。
   - **explanation_vi**: Động từ năng nguyện “要” đặt trước động từ, biểu thị mong muốn hoặc dự định làm việc gì đó.
-  - **pattern**: S + 要 + V
-  - **pattern_pinyin**: S + yào + V
+  - **pattern**: Chủ ngữ + 要 + Động từ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 要 | yào | sẽ, định |
   - **review_hint**: Đặt 要 trước hành động dự định làm.
   - **review_example**:
     - **zh**: 他今天要和小朋友玩。

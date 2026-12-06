@@ -13,6 +13,7 @@ const issues = [];
 const spoken = new Set();
 let words = 0;
 let lines = 0;
+let grammarTerms = 0;
 
 function requireReading(item, source) {
   if (!item?.hanzi || !/[一-鿿]/.test(item.hanzi)) issues.push(`${source}: thiếu chữ Hán.`);
@@ -37,6 +38,13 @@ for (const file of files) {
     }
   }
   for (const point of [...(lesson.grammar || []), ...(lesson.review_patterns || [])]) {
+    for (const term of point.pattern_terms || []) {
+      grammarTerms++;
+      requireReading({ hanzi: term.zh, pinyin: term.pinyin }, `${file}, từ trong cấu trúc ${term.zh || 'không tên'}`);
+      try { pronunciation(term.zh, term.pinyin); } catch (error) {
+        issues.push(`${file}, từ trong cấu trúc ${term.zh}: ${error.message}`);
+      }
+    }
     for (const example of [point.review_example, ...(point.examples || [])]) {
       if (example?.zh) spoken.add(example.zh);
     }
@@ -47,5 +55,5 @@ if (issues.length) {
   console.error(issues.map(issue => `- ${issue}`).join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Phát âm HSK: ${files.length} bài · ${words} mục từ · ${lines} câu hội thoại · ${spoken.size} nội dung có thể đọc`);
+  console.log(`Phát âm HSK: ${files.length} bài · ${words} mục từ · ${grammarTerms} từ trong cấu trúc · ${lines} câu hội thoại · ${spoken.size} nội dung có thể đọc`);
 }

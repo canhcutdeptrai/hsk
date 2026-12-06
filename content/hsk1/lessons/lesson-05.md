@@ -134,7 +134,14 @@
   - **explanation_zh**: 本课学习日期、星期的表达。汉语日期、星期的表达顺序是：年→月→日/号→星期。
   - **explanation_vi**: Trong bài này học cách diễn đạt ngày tháng và các thứ trong tuần. Trật tự diễn đạt ngày tháng và thứ trong tiếng Trung Quốc là: 年→月→日/号→星期.
   - **pattern**: 年 → 月 → 日/号 → 星期
-  - **pattern_pinyin**: nián → yuè → rì/hào → xīngqī
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 年 | nián | năm |
+    | 月 | yuè | tháng |
+    | 日 | rì | ngày |
+    | 号 | hào | ngày, mùng |
+    | 星期 | xīngqī | thứ, tuần |
   - **review_hint**: Nói tháng trước ngày, rồi đến thứ. Nếu có năm, đặt năm trước tháng.
   - **review_example**:
     - **zh**: 五月一号，星期五。
@@ -180,8 +187,8 @@
   - **title_vi**: Câu có vị ngữ danh từ
   - **explanation_zh**: 名词谓语句谓语部分只有名词或名词性成分，这部分词语一般是表达时间、日期、年龄等的词语。
   - **explanation_vi**: Trong câu vị ngữ danh từ, thành phần vị ngữ chỉ có danh từ hoặc thành phần có tính chất như một danh từ thì những thành phần này thường là những từ ngữ được dùng để chỉ thời gian, ngày tháng, tuổi tác...
-  - **pattern**: S + N (thời gian / ngày tháng / tuổi)
-  - **pattern_pinyin**: S + N (shíjiān / rìqī / niánlíng)
+  - **pattern**: Chủ ngữ + Danh từ / Cụm danh từ làm vị ngữ
+  - **pattern_terms**: []
   - **review_hint**: Có thể đặt cụm ngày tháng ngay sau 今天 để nêu ngày.
   - **review_example**:
     - **zh**: 今天五月一号。
@@ -198,8 +205,12 @@
   - **title_vi**: Động từ năng nguyện “会”
   - **explanation_zh**: “会”用在动词前，表示通过学习后，懂得怎样做或有能力做。
   - **explanation_vi**: “会” đặt trước động từ, biểu thị việc biết hoặc có khả năng thực hiện một hành động nào đó thông qua học tập.
-  - **pattern**: S + 会 / 不会 + V
-  - **pattern_pinyin**: S + huì / bú huì + V
+  - **pattern**: Chủ ngữ + 会/不会 + Động từ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 会 | huì | biết, có thể |
+    | 不会 | bú huì | không biết, không thể |
   - **review_hint**: Đặt 会 trước động từ để nói về kỹ năng đã học. Dùng 不会 khi chưa biết làm.
   - **review_example**:
     - **zh**: 你会做饭吗？

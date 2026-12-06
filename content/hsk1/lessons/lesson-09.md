@@ -172,8 +172,14 @@
   - **title_vi**: Câu tồn hiện (1)
   - **explanation_zh**: 存现句是表示某个地方或位置存在某人或某物的句子，一般以“有”或“是”为标记。否定时，宾语前不能使用数量词语。
   - **explanation_vi**: Câu tồn hiện là câu biểu thị sự tồn tại của người hoặc sự vật ở một nơi hoặc vị trí nào đó. Câu tồn hiện thường được nhận biết khi có từ “有” hoặc “是”. Khi phủ định, không thêm số lượng từ vào trước tân ngữ.
-  - **pattern**: Nơi chốn/vị trí + 有/是 + (số lượng từ) + N; phủ định: Nơi chốn + 没有/不是 + N
-  - **pattern_pinyin**: chùsuǒ/wèizhi + yǒu/shì + (shùliàngcí) + N; fǒudìng: chùsuǒ + méiyǒu/bú shì + N
+  - **pattern**: Nơi chốn / Vị trí + 有/是 + (Số từ + Lượng từ) + Danh từ; Phủ định: Nơi chốn + 没有/不是 + Danh từ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 有 | yǒu | có |
+    | 是 | shì | là |
+    | 没有 | méiyǒu | không có |
+    | 不是 | bú shì | không phải |
   - **review_hint**: Đưa địa điểm lên đầu, rồi dùng 有 để giới thiệu người hoặc vật ở đó.
   - **review_example**:
     - **zh**: 学校前边有一家电影院。
@@ -193,8 +199,11 @@
   - **title_vi**: Trật tự của từ ngữ chỉ thời gian và từ ngữ chỉ nơi chốn khi cùng làm trạng ngữ
   - **explanation_zh**: 时间词语和处所词语同时作状语时，时间词语要在处所词语前。
   - **explanation_vi**: Khi từ ngữ chỉ thời gian và từ ngữ chỉ nơi chốn cùng làm trạng ngữ thì từ ngữ chỉ thời gian đứng trước từ ngữ chỉ nơi chốn.
-  - **pattern**: S + Thời gian + 在 + Nơi chốn + V
-  - **pattern_pinyin**: S + shíjiān + zài + chùsuǒ + V
+  - **pattern**: Chủ ngữ + Thời gian + 在 + Nơi chốn + Động từ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 在 | zài | ở, tại |
   - **review_hint**: Nói giờ trước, nơi chốn sau. Đặt cả hai trước hành động.
   - **review_example**:
     - **zh**: 我们七点在电影院外边见。
@@ -216,7 +225,10 @@
   - **explanation_zh**: “第”位于整数的数词前，表示序数。基本结构：（1）第+数词；（2）第+数词+量词+（名词）。
   - **explanation_vi**: “第” đặt trước số từ (số nguyên) để biểu thị số thứ tự. Cấu trúc cơ bản: (1) 第 + số từ; (2) 第 + số từ + lượng từ + (danh từ).
   - **pattern**: 第 + Số từ; 第 + Số từ + Lượng từ + (Danh từ)
-  - **pattern_pinyin**: dì + shùcí; dì + shùcí + liàngcí + (míngcí)
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 第 | dì | thứ (số thứ tự) |
   - **review_hint**: Đặt 第 trước số để tạo số thứ tự. Giữ lượng từ trước danh từ.
   - **review_example**:
     - **zh**: 第三个孩子

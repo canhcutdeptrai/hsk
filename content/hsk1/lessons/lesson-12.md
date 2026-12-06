@@ -187,8 +187,8 @@
   - **title_vi**: Câu phi chủ vị
   - **explanation_zh**: 非主谓句是由词或短语构成、不分主语和谓语的句子，口语中常用。
   - **explanation_vi**: Câu phi chủ vị là câu được cấu tạo bởi từ hoặc cụm từ, không phân biệt rõ chủ ngữ và vị ngữ, thường dùng trong văn nói.
-  - **pattern**: Từ / cụm từ (không phân chủ ngữ – vị ngữ)
-  - **pattern_pinyin**: cí / cíyǔ (bù fēn zhǔyǔ – wèiyǔ)
+  - **pattern**: Từ / Cụm từ (không phân Chủ ngữ – Vị ngữ)
+  - **pattern_terms**: []
   - **review_hint**: Khi tình huống đã rõ, có thể dùng một cụm từ làm lời đáp hoặc lời cảm thán.
   - **review_example**:
     - **zh**: 真漂亮！
@@ -210,8 +210,12 @@
   - **title_vi**: Trợ từ ngữ khí “了 (1)”
   - **explanation_zh**: 语气助词“了（1）”位于句子末尾或句中停顿的地方，表示有变化或出现新情况。否定回答时，用副词“没”，句子末尾不用“了”。
   - **explanation_vi**: Trợ từ ngữ khí “了 (1)” đặt ở cuối câu hoặc chỗ ngắt quãng trong câu để biểu thị sự thay đổi hoặc xuất hiện tình huống mới. Khi trả lời phủ định, sử dụng phó từ “没” và lược bỏ “了” ở cuối câu.
-  - **pattern**: …… + 了; phủ định: 没 + V (không dùng 了 cuối câu)
-  - **pattern_pinyin**: … + le; fǒudìng: méi + V (jùmò bú yòng le)
+  - **pattern**: Câu / Tình huống mới + 了; Phủ định: 没 + Động từ (không dùng 了 cuối câu)
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 了 | le | rồi (báo thay đổi) |
+    | 没 | méi | không, chưa |
   - **review_hint**: Thêm 了 ở cuối để báo tình hình mới. Ở đây, trời bắt đầu mưa.
   - **review_example**:
     - **zh**: 下雨了。
@@ -230,8 +234,12 @@
   - **title_vi**: Cấu trúc “太……了!”
   - **explanation_zh**: “太……了！”用于感叹程度很高或很深。
   - **explanation_vi**: Cấu trúc “太……了!” dùng để diễn đạt cảm thán về mức độ rất cao hoặc rất sâu sắc.
-  - **pattern**: 太 + Adj + 了！
-  - **pattern_pinyin**: tài + Adj + le!
+  - **pattern**: 太 + Tính từ + 了！
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 太 | tài | quá |
+    | 了 | le | rồi (trợ từ cuối câu) |
   - **review_hint**: Đặt 太 trước tính từ và 了 sau tính từ để bộc lộ cảm xúc về mức độ.
   - **review_example**:
     - **zh**: 太冷了！

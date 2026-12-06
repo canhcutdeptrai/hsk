@@ -5,8 +5,9 @@
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
     "check:data": "node scripts/build-data.mjs --check",
+    "check:pronunciation": "node .agents/skills/hsk-pronunciation/scripts/audit-pronunciation.mjs",
     "check:web": "node --check web/js/core.mjs && node --check web/js/speech.mjs && node --check web/js/app.mjs && node --check web/sw.js && node --check api/tts.js && node scripts/smoke-web.mjs",
-    "check": "npm run check:web && npm run check:data"
+    "check": "npm run check:web && npm run check:data && npm run check:pronunciation"
   },
   "engines": {
     "node": ">=20"

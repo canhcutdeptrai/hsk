@@ -16,7 +16,7 @@
 | Thông tin | `lesson`, `title_zh`, `title_pinyin`, `title_vi`, `book_pages` | Menu, đầu bài và kế hoạch |
 | Mục tiêu, Khởi động | Mục tiêu song ngữ và hoạt động đầu bài | Kế hoạch |
 | Bài khoá | `id`, `scene_zh`, `scene_vi`, `dialogue`, `vocab`, `proper_nouns`, `tips`, `activities`, `listening` | Bài khoá, Từ mới, trắc nghiệm |
-| Ngữ pháp, Mẫu câu giao tiếp | `title_vi`, `title_zh`, `title_pinyin`, `pattern`, `pattern_pinyin`, `review_hint`, `review_example`, `examples` | Ngữ pháp, thẻ ôn |
+| Ngữ pháp, Mẫu câu giao tiếp | `title_vi`, `title_zh`, `title_pinyin`, `pattern`, `pattern_terms`, `review_hint`, `review_example`, `examples` | Ngữ pháp, thẻ ôn |
 | Luyện phát âm, Văn hoá, Bài tập | Nội dung luyện âm, văn hoá và bài tập trích từ bài | Ngữ pháp, Bài khoá, Luyện tập |
 | Ghi chú, Chữ Hán | Ghi chú và tư liệu biên tập | Nguồn Markdown |
 
@@ -29,6 +29,18 @@ Một dòng `vocab` trong bài khoá.
 ```
 
 `pinyin` là nguồn cho cách tách thanh mẫu, vận mẫu và thanh điệu. Dùng dấu cách hoặc dấu nháy theo chính tả pinyin. Một từ có hai cách đọc có thể viết như `shéi/shuí`.
+
+Trong mẫu ngữ pháp, `pattern` viết đầy đủ vai trò hoặc loại từ bằng tiếng Việt. Dấu chấm phẩy `;` tách các biến thể để giao diện hiển thị thành từng dòng/section. `pattern_terms` chỉ liệt kê từ Hán cần học cùng cách đọc và nghĩa ngắn; giao diện dùng các mục này để highlight chữ Hán trong công thức và hiển thị dạng `Hán tự (Pinyin / nghĩa Việt)`. Không phiên âm các nhãn như Chủ ngữ, Động từ hay Tân ngữ.
+
+```markdown
+- **pattern**: Chủ ngữ + 有 + Tân ngữ; Phủ định: Chủ ngữ + 没/没有 + Tân ngữ
+- **pattern_terms**:
+  | zh | pinyin | vi |
+  | --- | --- | --- |
+  | 有 | yǒu | có |
+  | 没 | méi | không, chưa |
+  | 没有 | méiyǒu | không có |
+```
 
 ## Tệp dùng chung
 

@@ -108,8 +108,13 @@
   - **title_pinyin**: “Yǒu” zì jù (1)
   - **title_vi**: Câu chữ “有” (1)
   - **explanation_vi**: 本课“有”表示领有，否定形式为“没/没有”。Từ “有” trong bài này biểu thị sự sở hữu. Phủ định của “有” là “没/没有”.
-  - **pattern**: S + 有 + O；否定: S + 没/没有 + O
-  - **pattern_pinyin**: S + yǒu + O; fǒudìng: S + méi/méiyǒu + O
+  - **pattern**: Chủ ngữ + 有 + Tân ngữ; Phủ định: Chủ ngữ + 没/没有 + Tân ngữ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 有 | yǒu | có |
+    | 没 | méi | không, chưa |
+    | 没有 | méiyǒu | không có |
   - **review_hint**: Dùng 有 để nói ai có gì. Dạng phủ định là 没有.
   - **review_example**:
     - **zh**: 她有二十个学生。
@@ -126,8 +131,14 @@
   - **title_pinyin**: Shùzì de biǎodá
   - **title_vi**: Cách diễn đạt các con số
   - **explanation_vi**: 汉语中，数字有阿拉伯数字和汉字两种写法，例如“1”和“一”。Trong tiếng Trung Quốc, các con số có thể được viết dưới hai dạng: số Ả Rập (ví dụ: “1”) và chữ Hán (ví dụ: “一”). (1) 0~99的写法和读法 Cách viết và cách đọc các con số từ 0-99. (2) “百”以上（含）、“万”以内数字的写法与读法 Cách viết và cách đọc các số từ 100 (kể cả 100) đến 10.000. (3) “2”的写法和读法 Cách viết và cách đọc số “2”: 数字“2”写作、读作“二（èr）”或“两（liǎng）”。一般情况下，在序数词里用“二（èr）”，如“第二”；在量词前用“两（liǎng）”。Số “2” có thể được viết và đọc là “二 (èr)” hoặc “两 (liǎng)”. Thông thường, “二 (èr)” được dùng chỉ số thứ tự, chẳng hạn như “第二”, còn “两 (liǎng)” được dùng trước lượng từ.
-  - **pattern**: 0-9: 零 líng, 一 yī, 二 èr, 三 sān, 四 sì, 五 wǔ, 六 liù, 七 qī, 八 bā, 九 jiǔ; 十 shí; 十一 = 11, 二十 = 20; 百 bǎi, 千 qiān; 二 (èr) cho số thứ tự / 两 (liǎng) + lượng từ
-  - **pattern_pinyin**: 0-9: líng, yī, èr, sān, sì, wǔ, liù, qī, bā, jiǔ; shí; shíyī = 11, èrshí = 20; bǎi, qiān; èr / liǎng + liàngcí
+  - **pattern**: 0–9: 零–九; 10–19: 十 + Số; 20–99: Số + 十 + Số; Hàng trăm: Số + 百; Hàng nghìn: Số + 千; Trước lượng từ: 两 + Lượng từ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 十 | shí | mười |
+    | 百 | bǎi | trăm |
+    | 千 | qiān | nghìn |
+    | 两 | liǎng | hai (trước lượng từ) |
   - **review_hint**: Đọc theo thứ tự hàng chục rồi đến hàng đơn vị. 二十 là 20, thêm 五 thành 25.
   - **review_example**:
     - **zh**: 二十五
@@ -178,8 +189,11 @@
   - **title_pinyin**: Yǔqì zhùcí “ne” (1)
   - **title_vi**: Trợ từ ngữ khí “呢” (1)
   - **explanation_vi**: 本课“呢”在句末，表示疑问，询问上文提到的情况。基本结构：A……，B呢？Từ “呢” trong bài này được dùng ở cuối câu để biểu thị nghi vấn, dùng để hỏi về tình huống đã được đề cập trước đó. Cấu trúc cơ bản: A……, B呢?
-  - **pattern**: A……，B呢？
-  - **pattern_pinyin**: A…, B ne?
+  - **pattern**: Chủ đề đã biết…, Chủ đề mới + 呢？
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 呢 | ne | thì sao? |
   - **review_hint**: Thêm 呢 sau chủ đề mới để hỏi lại cùng nội dung.
   - **review_example**:
     - **zh**: 我有两个哥哥，你呢？
@@ -196,8 +210,8 @@
   - **title_pinyin**: Míngliàngcí hé míngliàng jiégòu
   - **title_vi**: Danh lượng từ và cấu trúc danh lượng
   - **explanation_vi**: 表达数量时，汉语数词后一般要带量词。本课学习表示人或物数量的名量词，如“口、个”等，以及名量结构，如“四口人、两个哥哥”等。Khi diễn đạt số lượng, trong tiếng Trung Quốc sau số từ thường phải có lượng từ. Trong bài này, chúng ta học các danh lượng từ dùng để biểu thị số lượng người hoặc vật, như “口”, “个” và cấu trúc [số từ + lượng từ + (danh từ)], chẳng hạn như “四口人” (bốn nhân khẩu) và “两个哥哥” (hai người anh trai).
-  - **pattern**: số từ + lượng từ + (danh từ)
-  - **pattern_pinyin**: shùcí + liàngcí + (míngcí)
+  - **pattern**: Số từ + Lượng từ + (Danh từ)
+  - **pattern_terms**: []
   - **review_hint**: Đặt lượng từ giữa số và danh từ. Ở đây, 个 đứng giữa 三 và 孩子.
   - **review_example**:
     - **zh**: 三个孩子

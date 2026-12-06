@@ -318,7 +318,7 @@ details.fold.card > summary { color: var(--text); font-size: 16px; }
 .line .py { font-size: 15px; margin-top: 2px; }
 .line .vi { font-size: 15px; color: var(--text-2); margin-top: 2px; }
 
-.pattern { background: var(--primary-subtle); color: var(--primary); border-radius: var(--radius-sm); padding: 10px 14px; font-weight: 600; font-size: 17px; font-family: var(--font), var(--font-zh); }
+.pattern { background: var(--primary-subtle); color: var(--primary); border-radius: var(--radius-sm); padding: 11px 14px; font-weight: 600; font-size: 17px; font-family: var(--font), var(--font-zh); }
 .label { font-size: 12px; color: var(--text-2); font-weight: 600; margin: 14px 0 4px; }
 .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
 .ref { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 4px 6px 12px; }
@@ -524,11 +524,21 @@ details.fold.card > summary { color: var(--text); font-size: 16px; }
 .pattern-heading { display: flex; align-items: flex-start; gap: 10px; }
 .grammar-title { min-width: 0; }
 .pattern-heading h3 { font-size: 1.03rem; line-height: 1.35; }
-.grammar-title-zh { margin-top: 3px; }
-.grammar-title-pinyin { margin-top: 1px; color: var(--primary); font-size: .78rem; font-weight: 650; }
+.grammar-title-term { color: var(--text); font-family: var(--font-zh); }
+.grammar-title-reading { color: var(--primary); font-size: .78em; font-weight: 650; white-space: nowrap; }
 .pattern-number { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--primary-subtle); color: var(--primary); font-size: .8rem; font-weight: 720; }
-.pattern-text, .pattern-pinyin { display: block; }
-.pattern-pinyin { margin-top: 3px; font-family: var(--font); font-size: .82rem; line-height: 1.35; font-weight: 600; opacity: .82; }
+.pattern-lines { display: grid; gap: 7px; }
+.pattern-line { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; line-height: 1.45; }
+.pattern-line + .pattern-line { padding-top: 7px; border-top: 1px solid color-mix(in srgb, var(--primary) 18%, transparent); }
+.pattern-line-label { padding: 2px 6px; border-radius: 5px; background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--text-2); font-family: var(--font); font-size: .68rem; font-weight: 750; letter-spacing: .01em; white-space: nowrap; }
+.pattern-formula { min-width: 0; overflow-wrap: anywhere; }
+.pattern-target { padding: 0 3px; border-radius: 4px; background: color-mix(in srgb, var(--primary) 22%, transparent); color: var(--primary); font-family: var(--font-zh); font-weight: 850; }
+.pattern-terms { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 9px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--primary) 18%, transparent); font-family: var(--font); font-size: .8rem; line-height: 1.35; font-weight: 550; }
+.pattern-terms-label { color: var(--text-2); font-size: .7rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.pattern-term { display: inline-flex; gap: 4px; align-items: baseline; }
+.pattern-term b { font-size: .92rem; }
+.pattern-term span, .inline-pinyin { color: var(--primary); font-weight: 650; }
+.inline-pinyin { white-space: nowrap; }
 .pattern-explanation { font-size: .92rem; color: var(--text-2); }
 .pattern-card .fold { border-top: 1px solid var(--border); }
 .pattern-card .example { border-left: 2px solid var(--border); padding-left: 10px; }

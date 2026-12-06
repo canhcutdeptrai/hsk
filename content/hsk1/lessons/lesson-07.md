@@ -140,8 +140,16 @@
   - **title_vi**: Cách diễn đạt thời gian (2)
   - **explanation_zh**: （1）使用“点、分”表达时间点：“点、分”表示具体时间点，整点使用“点”，不是整点使用“分”，“分”可以省略。但是，当时间为“十分”时，不能省略“分”；当时间为十分以下时，要读出“零”。（2）使用“上午、中午、下午、晚上”等时间名词表达时间段：“上午、中午、下午、晚上”等时间名词可以表达时间段。这些时间名词后还可以直接加时间点。
   - **explanation_vi**: (1) Sử dụng “点” và “分” để diễn đạt thời điểm: “点” và “分” được dùng để biểu thị thời điểm cụ thể, giờ chẵn thì dùng “点”; giờ không chẵn có lẻ là đơn vị phút thì dùng “分”. Trong một số trường hợp, “分” có thể được lược bỏ. Tuy nhiên, khi thời gian là “十分” thì không được lược bỏ “分”; khi số phút dưới mười, cần đọc thêm “零” trước số phút. (2) Sử dụng các danh từ chỉ thời gian như “上午”, “中午”, “下午” và “晚上” để diễn đạt khoảng thời gian: Các danh từ chỉ thời gian như “上午”, “中午”, “下午” và “晚上” có thể diễn đạt khoảng thời gian. Phía sau chúng có thể thêm các từ chỉ thời điểm.
-  - **pattern**: (上午/中午/下午/晚上) + …点 (+ …分)
-  - **pattern_pinyin**: (shàngwǔ/zhōngwǔ/xiàwǔ/wǎnshang) + …diǎn (+ …fēn)
+  - **pattern**: (上午/中午/下午/晚上) + Số giờ + 点 (+ Số phút + 分)
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 上午 | shàngwǔ | buổi sáng |
+    | 中午 | zhōngwǔ | buổi trưa |
+    | 下午 | xiàwǔ | buổi chiều |
+    | 晚上 | wǎnshang | buổi tối |
+    | 点 | diǎn | giờ |
+    | 分 | fēn | phút |
   - **review_hint**: Nói buổi trong ngày, rồi đến giờ và phút. 半 chỉ nửa giờ.
   - **review_example**:
     - **zh**: 晚上六点半。
@@ -165,8 +173,11 @@
   - **title_vi**: Trợ từ ngữ khí “吧” (1)
   - **explanation_zh**: 本课语气助词“吧”读轻声（ba），在句子末尾，表示建议、商量、劝告、请求。
   - **explanation_vi**: Trợ từ ngữ khí “吧” trong bài được đọc thanh nhẹ (ba), đứng cuối câu, biểu thị đề nghị, bàn bạc, khuyên nhủ hoặc yêu cầu.
-  - **pattern**: …… + 吧。
-  - **pattern_pinyin**: … + ba.
+  - **pattern**: Câu đề nghị + 吧。
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 吧 | ba | nhé |
   - **review_hint**: Dùng 吧 ở cuối câu để rủ hoặc đưa ra đề nghị.
   - **review_example**:
     - **zh**: 我们下午三点见吧。
@@ -184,8 +195,8 @@
   - **title_vi**: Vị trí của phó từ, từ ngữ chỉ thời gian khi làm trạng ngữ
   - **explanation_zh**: 在汉语中，副词、时间词语作状语时，一般都要在动词或形容词前。
   - **explanation_vi**: Trong tiếng Trung Quốc, phó từ và từ ngữ chỉ thời gian khi làm trạng ngữ trong câu thường được đặt trước động từ hoặc tính từ.
-  - **pattern**: S + (时间词/副词) + V/Adj
-  - **pattern_pinyin**: S + (shíjiān cí/fùcí) + V/Adj
+  - **pattern**: Chủ ngữ + (Từ chỉ thời gian / Phó từ) + Động từ / Tính từ
+  - **pattern_terms**: []
   - **review_hint**: Đặt phó từ trước phần được bổ nghĩa. Trong câu này, 不 đứng trước 想去.
   - **review_example**:
     - **zh**: 我不想去。
@@ -204,8 +215,11 @@
   - **title_vi**: Trợ từ ngữ khí “呢” (2)
   - **explanation_zh**: 本课语气助词“呢”位于句子末尾，表示确认的事实。基本结构：……呢。
   - **explanation_vi**: Trợ từ ngữ khí “呢” trong bài đứng cuối câu để biểu thị một sự thực được xác nhận. Cấu trúc cơ bản: ……呢。
-  - **pattern**: ……呢。
-  - **pattern_pinyin**: …ne.
+  - **pattern**: Câu kể + 呢。
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 呢 | ne | đấy, nhỉ (nhấn mạnh) |
   - **review_hint**: Dùng 呢 ở cuối câu kể để nhấn mạnh tình huống đang được nói tới.
   - **review_example**:
     - **zh**: 我明天下午两点还上课呢。

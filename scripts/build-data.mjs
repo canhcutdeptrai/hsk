@@ -16,17 +16,23 @@ const appendix = read('appendix.md');
 
 // Trường của bài khoá / ngữ pháp đưa lên web. Ghi chú của người chép (notes, image_files, audio) chỉ nằm ở content/.
 const TEXT_KEYS = ['id', 'scene_zh', 'scene_vi', 'dialogue', 'vocab', 'proper_nouns', 'tips', 'activities', 'listening'];
-const GRAMMAR_KEYS = ['title_zh', 'title_pinyin', 'title_vi', 'explanation_zh', 'explanation_vi', 'pattern', 'pattern_pinyin', 'review_hint', 'review_example', 'examples', 'reference_tables', 'table_note', 'practice'];
+const GRAMMAR_KEYS = ['title_zh', 'title_pinyin', 'title_vi', 'explanation_zh', 'explanation_vi', 'pattern', 'pattern_terms', 'review_hint', 'review_example', 'examples', 'reference_tables', 'table_note', 'practice'];
 const pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k] != null).map(k => [k, o[k]]));
 const HAN = /[\u3400-\u9fff]/u;
+const SHORT_GRAMMAR_ROLE = /(^|[\s+(])(?:S|V|O|N|Adj)\d?(?=$|[\s+);/])/;
 
 function grammarForWeb(item, source) {
   if (!item.title_vi) throw new Error(`${source}: thiếu title_vi.`);
   if (item.title_zh && !item.title_pinyin) throw new Error(`${source}: thiếu title_pinyin cho “${item.title_zh}”.`);
-  if (item.pattern && !item.pattern_pinyin) throw new Error(`${source}: thiếu pattern_pinyin cho “${item.pattern}”.`);
-  if (HAN.test(item.title_pinyin || '') || HAN.test(item.pattern_pinyin || '')) {
-    throw new Error(`${source}: trường pinyin không được chứa chữ Hán.`);
+  if (item.pattern && !Array.isArray(item.pattern_terms)) throw new Error(`${source}: thiếu pattern_terms cho “${item.pattern}”.`);
+  if (SHORT_GRAMMAR_ROLE.test(item.pattern || '')) throw new Error(`${source}: viết đầy đủ vai trò ngữ pháp, không dùng S/V/O/N/Adj.`);
+  for (const [index, term] of (item.pattern_terms || []).entries()) {
+    if (!term.zh || !HAN.test(term.zh) || !term.pinyin || HAN.test(term.pinyin) || !term.vi) {
+      throw new Error(`${source}, pattern_terms ${index + 1}: cần chữ Hán, pinyin và nghĩa tiếng Việt hợp lệ.`);
+    }
+    if (!item.pattern.includes(term.zh)) throw new Error(`${source}, pattern_terms ${index + 1}: “${term.zh}” không có trong công thức.`);
   }
+  if (HAN.test(item.title_pinyin || '')) throw new Error(`${source}: title_pinyin không được chứa chữ Hán.`);
   return pick(item, GRAMMAR_KEYS);
 }
 

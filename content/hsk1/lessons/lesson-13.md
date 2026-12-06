@@ -104,8 +104,11 @@
   - **title_pinyin**: Néngyuàn dòngcí “kěyǐ”
   - **title_vi**: Động từ năng nguyện “可以”
   - **explanation_vi**: 能愿动词“可以”位于动词前，表示可能、能够或许可。Động từ năng nguyện “可以” được đặt trước động từ để biểu thị khả năng, năng lực hoặc sự cho phép.
-  - **pattern**: 可以 + V
-  - **pattern_pinyin**: kěyǐ + V
+  - **pattern**: Chủ ngữ + 可以 + Động từ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 可以 | kěyǐ | có thể, được phép |
   - **review_hint**: Đặt 可以 trước động từ để xin phép hoặc nói rằng việc đó được phép.
   - **review_example**:
     - **zh**: 我可以再问您一个问题吗？
@@ -122,8 +125,11 @@
   - **title_pinyin**: “Dòngcí + yíxià” jiégòu
   - **title_vi**: Cấu trúc “động từ + 一下”
   - **explanation_vi**: 本课“动词+一下”结构表示做一次或试着做，动作时间短。Cấu trúc “động từ + 一下” trong bài này dùng để biểu thị việc thực hiện hành động một lần hoặc thử làm việc gì đó, hành động diễn ra trong thời gian ngắn.
-  - **pattern**: V + 一下
-  - **pattern_pinyin**: V + yíxià
+  - **pattern**: Động từ + 一下
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 一下 | yíxià | một chút, thử |
   - **review_hint**: Đặt 一下 sau động từ để chỉ hành động ngắn, làm thử hoặc làm câu nhẹ hơn.
   - **review_example**:
     - **zh**: 你可以打电话问一下。
@@ -140,8 +146,12 @@
   - **title_pinyin**: Shuāng bīnyǔ jù (1)
   - **title_vi**: Câu có hai tân ngữ (1)
   - **explanation_vi**: 双宾语句是一个动词带两个宾语的句子。本册学习“给、问”构成的双宾语句。Câu có hai tân ngữ là câu mà một động từ mang hai tân ngữ. Trong quyển sách này, chúng ta học câu có hai tân ngữ được tạo bởi động từ “给” và “问”.
-  - **pattern**: S + 给/问 + O1 (người) + O2 (vật/việc)
-  - **pattern_pinyin**: S + gěi/wèn + O1 (rén) + O2 (wù/shì)
+  - **pattern**: Chủ ngữ + 给/问 + Tân ngữ 1 (người) + Tân ngữ 2 (vật/việc)
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 给 | gěi | cho, đưa cho |
+    | 问 | wèn | hỏi |
   - **review_hint**: Sau 给, nói người nhận trước, đồ vật sau.
   - **review_example**:
     - **zh**: 请给我一杯牛奶。

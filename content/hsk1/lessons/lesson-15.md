@@ -111,8 +111,12 @@
   - **title_pinyin**: Bìngliè fùjù “…, hái/yě…”
   - **title_vi**: Câu ghép đẳng lập “……，还/也……”
   - **explanation_vi**: 并列复句由两个或两个以上逻辑关联、结构对称的小句构成。本册学习并列复句“……，还/也……”。Câu ghép đẳng lập là câu được tạo bởi hai hay nhiều vế câu có liên quan về mặt lôgic và đối xứng với nhau về mặt cấu trúc. Trong quyển sách này giới thiệu câu ghép đẳng lập “……，还/也……”.
-  - **pattern**: ……，还/也……
-  - **pattern_pinyin**: …, hái/yě…
+  - **pattern**: Vế 1，Vế 2 + 还/也 + …
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 还 | hái | còn, vẫn |
+    | 也 | yě | cũng |
   - **review_hint**: Dùng 也 hoặc 还 trong vế sau để thêm một ý cùng loại.
   - **review_example**:
     - **zh**: 我喜欢这个，也喜欢那个。

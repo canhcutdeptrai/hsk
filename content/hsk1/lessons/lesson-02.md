@@ -95,8 +95,8 @@
   - **title_pinyin**: Hànyǔ de jīběn yǔxù
   - **title_vi**: Trật tự từ cơ bản của câu trong tiếng Trung Quốc
   - **explanation_vi**: 汉语的基本语序是：主语+谓语+宾语。例如：我（主语）叫（谓语）陈天中（宾语）。Trật tự từ cơ bản của câu trong tiếng Trung Quốc là: Chủ ngữ + vị ngữ + tân ngữ. Ví dụ: 我 (chủ ngữ) 叫 (vị ngữ) 陈天中 (tân ngữ).
-  - **pattern**: 主语 + 谓语 + 宾语 (Chủ ngữ + vị ngữ + tân ngữ)
-  - **pattern_pinyin**: zhǔyǔ + wèiyǔ + bīnyǔ
+  - **pattern**: Chủ ngữ + Vị ngữ + Tân ngữ
+  - **pattern_terms**: []
   - **review_hint**: Đặt chủ ngữ trước động từ, rồi đến tân ngữ. Ở đây, 我 đứng trước 叫 và 李文 đứng sau 叫.
   - **review_example**:
     - **zh**: 我叫李文。

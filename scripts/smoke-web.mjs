@@ -59,8 +59,12 @@ await import('../web/js/app.mjs');
 
 const app = elements.get('app');
 const nav = elements.get('nav');
-if (!app.innerHTML.includes('“Shì” zì jù') || !app.innerHTML.includes('A + shì + B') || !nav.innerHTML.includes('Sổ từ')) {
-  throw new Error('Ứng dụng không render được pinyin của mẫu ngữ pháp');
+if (!app.innerHTML.includes('grammar-title-reading') || !app.innerHTML.includes('pattern-line') || !app.innerHTML.includes('pattern-target') ||
+    !app.innerHTML.includes('Khẳng định') || !app.innerHTML.includes('Phủ định') ||
+    !app.innerHTML.includes('Từ cần học') || !app.innerHTML.includes('(bú shì / không phải)') ||
+    !app.innerHTML.includes('(shì / là)') || !app.innerHTML.includes('inline-pinyin') ||
+    app.innerHTML.includes('grammar-title-zh') || app.innerHTML.includes('grammar-title-pinyin') || !nav.innerHTML.includes('Sổ từ')) {
+  throw new Error('Ứng dụng không render được cấu trúc và từ cần học của mẫu ngữ pháp');
 }
 
 console.log('web smoke · ' + document.title);

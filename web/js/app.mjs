@@ -323,16 +323,83 @@ import { changeVoice, say, sayBtn, stopSpeech, ttsWarning } from './speech.mjs';
   /* 3. Ngữ pháp */
   var grammarCards = [], grammarIndex = 0, grammarOpen = false;
 
+  function grammarTermReading(term) {
+    return term.pinyin + (term.vi ? ' / ' + term.vi : '');
+  }
+
+  function grammarMatches(text, terms, render) {
+    var source = String(text || '');
+    var readings = (terms || []).filter(function (term) { return term.zh; });
+    if (!readings.length) return esc(source);
+    var byHanzi = new Map(readings.map(function (term) { return [term.zh, term]; }));
+    var alternatives = readings.map(function (term) { return term.zh; }).sort(function (a, b) { return b.length - a.length; })
+      .map(function (hanzi) { return hanzi.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    var matcher = new RegExp(alternatives.join('|'), 'gu');
+    var output = '', cursor = 0, match;
+    while ((match = matcher.exec(source))) {
+      output += esc(source.slice(cursor, match.index));
+      output += render(match[0], byHanzi.get(match[0]));
+      cursor = match.index + match[0].length;
+    }
+    return output + esc(source.slice(cursor));
+  }
+
+  function grammarTitleText(item) {
+    var title = String(item.title_vi || '');
+    var suffixMatch = title.match(/\s+(\(\d+\))$/u);
+    var suffix = suffixMatch ? ' ' + suffixMatch[1] : '';
+    var mainTitle = suffixMatch ? title.slice(0, -suffixMatch[0].length) : title;
+    var titleTerms = (item.pattern_terms || []).filter(function (term) { return mainTitle.includes(term.zh); })
+      .sort(function (a, b) { return mainTitle.indexOf(a.zh) - mainTitle.indexOf(b.zh); });
+    var markedTitle = grammarMatches(mainTitle, titleTerms, function (hanzi) {
+      return '<span class="grammar-title-term" lang="zh-Hans">' + esc(hanzi) + '</span>';
+    });
+    var reading = titleTerms.length
+      ? ' <span class="grammar-title-reading">(' + titleTerms.map(function (term) { return esc(grammarTermReading(term)); }).join('; ') + ')</span>'
+      : '';
+    return markedTitle + reading + esc(suffix);
+  }
+
   function grammarTitle(item, focusable) {
-    return '<div class="grammar-title"><h3' + (focusable ? ' tabindex="-1"' : '') + '>' + esc(item.title_vi) + '</h3>' +
-      (item.title_zh ? '<p class="card-sub grammar-title-zh" lang="zh-Hans">' + esc(item.title_zh) + '</p>' : '') +
-      (item.title_pinyin ? '<p class="grammar-title-pinyin">' + esc(item.title_pinyin) + '</p>' : '') + '</div>';
+    return '<div class="grammar-title"><h3' + (focusable ? ' tabindex="-1"' : '') + '>' + grammarTitleText(item) + '</h3></div>';
+  }
+
+  function grammarFormula(text, terms) {
+    return grammarMatches(text, terms, function (hanzi) {
+      return '<mark class="pattern-target" lang="zh-Hans">' + esc(hanzi) + '</mark>';
+    });
   }
 
   function grammarPattern(item) {
     if (!item.pattern) return '';
-    return '<div class="pattern"><span class="pattern-text">' + esc(item.pattern) + '</span>' +
-      (item.pattern_pinyin ? '<span class="pattern-pinyin">' + esc(item.pattern_pinyin) + '</span>' : '') + '</div>';
+    var terms = item.pattern_terms || [];
+    var lines = item.pattern.split(/\s*;\s*/u).filter(Boolean);
+    var hasNegative = lines.some(function (line) { return /^Phủ định\s*:/u.test(line); });
+    var formulas = lines.map(function (line, index) {
+      var parts = line.match(/^([^:：]{1,24})\s*[:：]\s*(.+)$/u);
+      var label = parts ? parts[1] : (hasNegative && index === 0 ? 'Khẳng định' : '');
+      var formula = parts ? parts[2] : line;
+      return '<div class="pattern-line">' +
+        (label ? '<span class="pattern-line-label">' + esc(label) + '</span>' : '') +
+        '<span class="pattern-formula">' + grammarFormula(formula, terms) + '</span></div>';
+    }).join('');
+    return '<div class="pattern"><div class="pattern-lines">' + formulas + '</div>' +
+      (terms.length ? '<span class="pattern-terms"><span class="pattern-terms-label">Từ cần học</span>' + terms.map(function (term) {
+        return '<span class="pattern-term"><b lang="zh-Hans">' + esc(term.zh) + '</b> <span>(' + esc(grammarTermReading(term)) + ')</span></span>';
+      }).join('') + '</span>' : '') + '</div>';
+  }
+
+  function grammarText(text, terms) {
+    var source = String(text || '');
+    var readings = (terms || []).filter(function (term) { return term.zh && term.pinyin; });
+    if (!readings.length) return esc(source);
+    var seen = new Set();
+    return grammarMatches(source, readings, function (hanzi, term) {
+      var target = '<span lang="zh-Hans">' + esc(hanzi) + '</span>';
+      if (seen.has(hanzi)) return target;
+      seen.add(hanzi);
+      return target + ' <span class="inline-pinyin">(' + esc(grammarTermReading(term)) + ')</span>';
+    });
   }
 
   function flashcard() {
@@ -344,7 +411,7 @@ import { changeVoice, say, sayBtn, stopSpeech, ttsWarning } from './speech.mjs';
       '<button type="button" class="btn" data-reveal aria-controls="flash-answer" aria-expanded="false">Hiện đáp án</button>' +
       '<div id="flash-answer" class="flash-answer" hidden>' +
       grammarPattern(card) +
-      (card.prompt ? example(card.prompt) : '<p>' + esc(card.explanation_vi) + '</p>') + '</div>' +
+      (card.prompt ? example(card.prompt) : '<p>' + grammarText(card.explanation_vi, card.pattern_terms) + '</p>') + '</div>' +
       '<div class="flash-actions"><button type="button" class="btn light" data-flip="-1"' + (grammarIndex === 0 ? ' disabled' : '') + '>Thẻ trước</button>' +
       '<button type="button" class="btn light" data-flip="1"' + (grammarIndex === grammarCards.length - 1 ? ' disabled' : '') + '>Thẻ tiếp' + ICON.next + '</button></div>';
   }
@@ -370,13 +437,13 @@ import { changeVoice, say, sayBtn, stopSpeech, ttsWarning } from './speech.mjs';
       var practice = [].concat(g.practice || []).map(function (item) {
         return '<p class="quick">' + esc(item) + '</p>';
       }).join('');
-      var details = (g.review_hint && expl.vi ? '<p class="pattern-explanation">' + esc(expl.vi) + '</p>' : '') + (expl.zh ? '<p class="small muted" lang="zh-Hans">' + esc(expl.zh) + '</p>' : '') + references +
+      var details = (g.review_hint && expl.vi ? '<p class="pattern-explanation">' + grammarText(expl.vi, g.pattern_terms) + '</p>' : '') + (expl.zh ? '<p class="small muted" lang="zh-Hans">' + esc(expl.zh) + '</p>' : '') + references +
         moreExamples.map(function (x) { return example(x); }).join('') +
         (g.table_note ? '<p class="small muted">' + esc(g.table_note) + '</p>' : '') + practice;
       return '<article class="card pattern-card"><div class="pattern-heading"><span class="pattern-number" aria-hidden="true">' + (i + 1) + '</span>' +
         grammarTitle(g, false) + '</div>' +
         grammarPattern(g) +
-        (g.review_hint || expl.vi ? '<p class="pattern-explanation">' + esc(g.review_hint || expl.vi) + '</p>' : '') +
+        (g.review_hint || expl.vi ? '<p class="pattern-explanation">' + grammarText(g.review_hint || expl.vi, g.pattern_terms) + '</p>' : '') +
         (leadExample ? example(leadExample) : '') +
         (details ? '<details class="fold"><summary>Ví dụ và ghi chú' + (moreExamples.length ? ' (' + moreExamples.length + ' ví dụ)' : '') + '</summary><div class="stack">' + details + '</div></details>' : '') +
         '</article>';

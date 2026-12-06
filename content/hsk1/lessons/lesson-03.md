@@ -108,9 +108,13 @@
   - **title_pinyin**: “Shì” zì jù
   - **title_vi**: Câu chữ “是”
   - **explanation_vi**: 表示人或事物等同什么或类属什么，否定形式是“不是”。Câu chữ “是” được dùng để định danh người hoặc sự vật, hình thức phủ định là “不是”.
-  - **pattern**: A + 是 + B；否定: A + 不是 + B
-  - **pattern_pinyin**: A + shì + B; fǒudìng: A + bú shì + B
-  - **review_hint**: Dùng 是 để nêu danh tính hoặc nhóm. Thêm 不 trước 是 để phủ định.
+  - **pattern**: Chủ ngữ + 是 + Danh từ / Cụm danh từ; Phủ định: Chủ ngữ + 不是 + Danh từ / Cụm danh từ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 是 | shì | là |
+    | 不是 | bú shì | không phải |
+  - **review_hint**: Dùng 是 để nêu danh tính hoặc nhóm. Dùng 不是 để phủ định.
   - **review_example**:
     - **zh**: 我是法国人。
     - **pinyin**: Wǒ shì Fǎguó rén.
@@ -126,8 +130,11 @@
   - **title_pinyin**: Jiégòu zhùcí “de”
   - **title_vi**: Trợ từ kết cấu “的”
   - **explanation_vi**: 结构助词“的”在定语和中心语之间，表达领属关系。Trợ từ kết cấu “的” được đặt giữa định ngữ và trung tâm ngữ để diễn đạt mối quan hệ sở hữu. 如果“的”前边是人称代词，后边是亲属称谓或指人的名词，“的”可省略。Trong trường hợp trước “的” là đại từ nhân xưng, sau “的” là từ chỉ quan hệ thân thuộc hoặc danh từ chỉ người, “的” có thể được lược bỏ.
-  - **pattern**: 定语 + 的 + 中心语 (định ngữ + 的 + trung tâm ngữ)
-  - **pattern_pinyin**: dìngyǔ + de + zhōngxīnyǔ
+  - **pattern**: Định ngữ + 的 + Trung tâm ngữ
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 的 | de | của, nối định ngữ |
   - **review_hint**: Đặt 的 giữa phần bổ nghĩa và danh từ chính. 我的老师 nghĩa là giáo viên của mình.
   - **review_example**:
     - **zh**: 我的老师在学校。
@@ -147,8 +154,11 @@
   - **title_pinyin**: Yòng “ma” de shìfēi wènjù
   - **title_vi**: Câu hỏi “có... (hay) không?” sử dụng từ “吗”
   - **explanation_vi**: “吗”是语气助词，通常在句子末尾，表示疑问。基本结构：……吗？“吗” là trợ từ ngữ khí, thường được đặt ở cuối câu để tạo thành câu hỏi “có... (hay) không?” Cấu trúc cơ bản: ……吗?
-  - **pattern**: ……吗？
-  - **pattern_pinyin**: …ma?
+  - **pattern**: Câu trần thuật + 吗？
+  - **pattern_terms**:
+    | zh | pinyin | vi |
+    | --- | --- | --- |
+    | 吗 | ma | không? (trợ từ nghi vấn) |
   - **review_hint**: Giữ nguyên trật tự câu kể và thêm 吗 ở cuối để tạo câu hỏi có hoặc không.
   - **review_example**:
     - **zh**: 你也很忙吗？

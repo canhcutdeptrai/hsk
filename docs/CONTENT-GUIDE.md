@@ -18,7 +18,7 @@
 
 ## Sửa mẫu câu và thẻ ôn
 
-- Sửa `pattern` để cập nhật công thức hiển thị và điền `pattern_pinyin` cho cách đọc công thức. Nếu có `title_zh`, luôn điền `title_pinyin`. Dùng `review_hint` cho lời nhắc ngắn có thể áp dụng ngay.
+- Sửa `pattern` để cập nhật công thức hiển thị. Viết rõ `Chủ ngữ`, `Động từ`, `Tân ngữ`, `Danh từ`… thay cho `S`, `V`, `O` và không phiên âm các nhãn loại từ này. Dùng dấu chấm phẩy `;` để tách các biến thể thành từng dòng/section; ghi nhãn như `Phủ định:` khi cần. Điền `pattern_terms` bằng bảng `zh`/`pinyin`/`vi` chỉ cho những từ Hán cần học trong công thức; giao diện dùng bảng này để highlight từ mục tiêu và hiện `Hán tự (Pinyin / nghĩa Việt)`. Dùng `[]` nếu công thức không có từ mục tiêu. Nếu có `title_zh`, luôn điền `title_pinyin`. Dùng `review_hint` cho lời nhắc ngắn có thể áp dụng ngay.
 - Điền cả `zh`, `pinyin` và `vi` trong `review_example`. Mặt trước thẻ dùng câu tiếng Việt làm gợi ý. Đáp án hiện công thức, câu tiếng Trung và pinyin.
 - Đặt các câu bổ sung trong `examples`. Dùng mục **Mẫu câu giao tiếp** cho mẫu ôn do mình bổ sung ngoài mục ngữ pháp của giáo trình.
 
